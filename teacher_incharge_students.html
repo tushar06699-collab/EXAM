@@ -141,7 +141,7 @@ select,input{
 </main>
 
 <script>
-const EXAM_API = "https://exam-backend-117372286918.asia-south1.run.app";
+const EXAM_API = "https://exam-backend-117372286918.asia-south1.run.app/";
 const STUDENT_API = "https://student-backend-117372286918.asia-south1.run.app";
 
 const teacherName = localStorage.getItem("teacher_name");
@@ -255,9 +255,15 @@ async function loadData(){
         const inchargeMap = inchargeData?.incharge || {};
         const allStudents = Array.isArray(studentsData) ? studentsData : (Array.isArray(studentsData?.students) ? studentsData.students : []);
         const my = normalize(teacherName);
+        const inchargeMultiMap = inchargeData?.incharges || {};
+        const teacherListForClass = (cls, singleTeacher) => {
+            const multi = inchargeMultiMap?.[cls];
+            const list = Array.isArray(multi) && multi.length ? multi : [singleTeacher];
+            return list.flatMap(t => String(t || "").split(",")).map(t => String(t || "").trim()).filter(Boolean);
+        };
 
         assignedClasses = Object.entries(inchargeMap)
-            .filter(([, t]) => normalize(t) === my)
+            .filter(([cls, t]) => teacherListForClass(cls, t).some(name => normalize(name) === my))
             .map(([cls]) => String(cls).trim());
 
         const classSet = new Set(assignedClasses.map(c => normalize(c)));

@@ -198,11 +198,13 @@ async function loadClasses() {
 
         // Load Incharge
         let map = {};
+        let multiMap = {};
         try{
             let resInc = await fetch(`${EXAM_API}/incharge/get?session=${encodeURIComponent(CURRENT_SESSION)}`);
             if (resInc.ok) {
                 let incData = await safeJson(resInc);
                 map = incData.incharge || {};
+                multiMap = incData.incharges || {};
             }
         }catch(e){
             console.warn("Incharge fetch failed:", e);
@@ -222,11 +224,18 @@ async function loadClasses() {
         };
 
         const getMappedTeacher = (cls) => {
+            const pickList = (key) => Array.isArray(multiMap[key]) ? multiMap[key].filter(Boolean).join(", ") : "";
+            const directList = pickList(cls);
+            if (directList) return directList;
             const direct = map[cls];
             if (direct) return direct;
             const normalized = normalizeClass(cls);
+            const normalizedList = pickList(normalized);
+            if (normalizedList) return normalizedList;
             if (map[normalized]) return map[normalized];
             const legacy = legacyNormalizeClass(cls);
+            const legacyList = pickList(legacy);
+            if (legacyList) return legacyList;
             return map[legacy] || "";
         };
 

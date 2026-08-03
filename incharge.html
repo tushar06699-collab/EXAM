@@ -71,6 +71,26 @@ tr:nth-child(even){
     border-radius:6px;
     width:90%;
 }
+.teacher-select-list{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+.teacher-select-row{
+    display:flex;
+    gap:8px;
+    align-items:center;
+}
+.teacher-select-row .selectTeacher{
+    flex:1;
+    width:100%;
+}
+.btn.secondary{
+    background:#64748b;
+}
+.btn.danger{
+    background:#b91c1c;
+}
 </style>
 </head>
 
@@ -138,6 +158,67 @@ function pickTeacherFromPeriod1Rows(rows){
         }
     }
     return "";
+}
+
+function uniqueNames(names){
+    const seen = new Set();
+    return (Array.isArray(names) ? names : [names])
+        .flatMap(name => String(name || "").split(","))
+        .map(name => String(name || "").trim())
+        .filter(name => {
+            const key = name.toLowerCase();
+            if (!name || seen.has(key)) return false;
+            seen.add(key);
+            return true;
+        });
+}
+
+function getInchargeList(inchargeMap, inchargeMultiMap, cls){
+    const keys = [cls, normalizeClassName(cls), legacyNormalizeClassName(cls)];
+    for (const key of keys) {
+        if (Array.isArray(inchargeMultiMap?.[key]) && inchargeMultiMap[key].length) {
+            return uniqueNames(inchargeMultiMap[key]);
+        }
+        if (inchargeMap?.[key]) return uniqueNames(inchargeMap[key]);
+    }
+    return [];
+}
+
+function buildTeacherOptions(teacherNames, selectedName){
+    let options = `<option value="">Select Teacher</option>`;
+    if (selectedName && !teacherNames.includes(selectedName)) {
+        options += `<option value="${escapeHtml(selectedName)}" selected>${escapeHtml(selectedName)} (Current)</option>`;
+    }
+    options += teacherNames.map(name => {
+        const selected = name === selectedName ? "selected" : "";
+        return `<option value="${escapeHtml(name)}" ${selected}>${escapeHtml(name)}</option>`;
+    }).join("");
+    return options;
+}
+
+function addInchargeSelect(rowKey, selectedName = ""){
+    const wrap = document.getElementById(`teachers_${rowKey}`);
+    if (!wrap) return;
+    const teacherNames = JSON.parse(wrap.dataset.teachers || "[]");
+    const row = document.createElement("div");
+    row.className = "teacher-select-row";
+    row.innerHTML = `
+        <select class="selectTeacher">
+            ${buildTeacherOptions(teacherNames, selectedName)}
+        </select>
+        <button type="button" class="btn danger" onclick="removeInchargeSelect(this)">Remove</button>
+    `;
+    wrap.appendChild(row);
+}
+
+function removeInchargeSelect(btn){
+    const wrap = btn.closest(".teacher-select-list");
+    const rows = wrap ? wrap.querySelectorAll(".teacher-select-row") : [];
+    if (rows.length <= 1) {
+        rows[0]?.querySelector("select")?.focus();
+        return;
+    }
+    btn.closest(".teacher-select-row")?.remove();
 }
 
 function normalizeSessionList(raw){
@@ -244,6 +325,7 @@ async function loadPage() {
         let resInc = await fetch(`${EXAM_API}/incharge/get?session=${session}`);
         let incData = await resInc.json();
         let inchargeMap = incData.incharge || {};
+        let inchargeMultiMap = incData.incharges || {};
 
         tbody.innerHTML = "";
 
@@ -252,31 +334,26 @@ async function loadPage() {
             return;
         }
 
-        classes.forEach(cls => {
-            let safeCls = cls.replace(/\s+/g, "_");
-            let savedName = inchargeMap[cls] || inchargeMap[normalizeClassName(cls)] || inchargeMap[legacyNormalizeClassName(cls)] || "";
-            let options = `<option value="">Select Teacher</option>`;
-            if (savedName && !teacherNames.includes(savedName)) {
-                options += `<option value="${escapeHtml(savedName)}" selected>${escapeHtml(savedName)} (Current)</option>`;
-            }
-            options += teacherNames.map(name => {
-                const selected = name === savedName ? "selected" : "";
-                return `<option value="${escapeHtml(name)}" ${selected}>${escapeHtml(name)}</option>`;
-            }).join("");
+        classes.forEach((cls, idx) => {
+            let rowKey = `row_${idx}`;
+            let savedNames = getInchargeList(inchargeMap, inchargeMultiMap, cls);
+            if (!savedNames.length) savedNames = [""];
 
             const tr = document.createElement("tr");
             tr.innerHTML = `
                 <td>${cls}</td>
                 <td>
-                    <select id="t_${safeCls}" class="selectTeacher">
-                        ${options}
-                    </select>
+                    <div id="teachers_${rowKey}" class="teacher-select-list" data-teachers='${escapeHtml(JSON.stringify(teacherNames))}'></div>
+                    <button type="button" class="btn secondary add-incharge-btn" style="margin-top:8px;">Add Another Incharge</button>
                 </td>
                 <td>
-                    <button class="btn" onclick="saveIncharge('${cls}')">Save</button>
+                    <button type="button" class="btn save-incharge-btn">Save</button>
                 </td>
             `;
             tbody.appendChild(tr);
+            tr.querySelector(".add-incharge-btn").addEventListener("click", () => addInchargeSelect(rowKey));
+            tr.querySelector(".save-incharge-btn").addEventListener("click", () => saveIncharge(cls, rowKey));
+            savedNames.forEach(name => addInchargeSelect(rowKey, name));
         });
 
     } catch(err){
@@ -319,7 +396,8 @@ async function autoAssignIncharge(){
                     body: JSON.stringify({
                         session,
                         class_name: normalizeClassName(cls),
-                        incharge: teacher
+                        incharge: teacher,
+                        incharges: [teacher]
                     })
                 });
                 if (r.ok) success += 1; else failed += 1;
@@ -340,13 +418,17 @@ async function autoAssignIncharge(){
 /* --------------------------
    SAVE INCHARGE
 --------------------------- */
-async function saveIncharge(cls){
+async function saveIncharge(cls, rowKey){
     let session = document.getElementById("sessionSelect").value;
-    let safeCls = cls.replace(/\s+/g, "_");
-    let teacher = document.getElementById("t_" + safeCls).value.trim();
+    let teacherWrap = document.getElementById(`teachers_${rowKey}`);
+    if (!teacherWrap) {
+        alert("Teacher selector not found");
+        return;
+    }
+    let teachers = uniqueNames([...teacherWrap.querySelectorAll("select")].map(sel => sel.value));
 
-    if(!teacher){
-        alert("Select teacher name");
+    if(!teachers.length){
+        alert("Select at least one teacher name");
         return;
     }
 
@@ -357,7 +439,8 @@ async function saveIncharge(cls){
             body: JSON.stringify({
                 session: session,
                 class_name: normalizeClassName(cls),
-                incharge: teacher
+                incharge: teachers.join(", "),
+                incharges: teachers
             })
         });
         let data = await res.json();
@@ -374,8 +457,6 @@ window.onload = loadSessions;
 
 </body>
 </html>
-
-
 
 
 
