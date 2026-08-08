@@ -1,0 +1,25 @@
+{
+  "version": 2,
+  "name": "EXAM",
+  "rewrites": [
+    {
+      "source": "/student-api/:path*",
+      "destination": "https://student-backend-117372286918.asia-south1.run.app/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/$1"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        }
+      ]
+    }
+  ]
+}

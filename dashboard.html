@@ -286,8 +286,11 @@ body {
 </div>
 
 <script>
-const STUDENT_API = "https://student-backend-117372286918.asia-south1.run.app";
 const EXAM_API = "https://exam-backend-117372286918.asia-south1.run.app"; 
+const DIRECT_STUDENT_API = "https://student-backend-117372286918.asia-south1.run.app";
+const STUDENT_API = location.hostname === "localhost" || location.hostname === "127.0.0.1"
+    ? DIRECT_STUDENT_API
+    : `${EXAM_API}/portal`;
 const FEE_API = "https://fee-backend-ntas.onrender.com";
 
 document.getElementById("manageSessionBtn").onclick = () => {
@@ -406,11 +409,25 @@ async function fetchJsonSafe(url) {
     }
 }
 
+function normalizeStudentsResponse(data) {
+    if (Array.isArray(data)) return data;
+    if (data && Array.isArray(data.students)) return data.students;
+    return [];
+}
+
+async function fetchStudentsSafe() {
+    let data = await fetchJsonSafe(`${STUDENT_API}/students`);
+    let students = normalizeStudentsResponse(data);
+    if (students.length || STUDENT_API !== DIRECT_STUDENT_API) return students;
+
+    data = await fetchJsonSafe(`${EXAM_API}/portal/students`);
+    return normalizeStudentsResponse(data);
+}
+
 async function getClassesAndExamsForSession() {
-    const studentsData = await fetchJsonSafe(`${STUDENT_API}/students`);
+    const students = await fetchStudentsSafe();
     const examsData = await fetchJsonSafe(`${EXAM_API}/exam/list-all`);
 
-    const students = Array.isArray(studentsData) ? studentsData : [];
     // Keep class base same as "Total Classes" card (all classes), so progress counts match dashboard.
     const classes = [...new Set(
         students
@@ -617,8 +634,7 @@ async function loadSetupProgress() {
 /* STUDENT COUNT */
 async function loadStudentCount() {
     try {
-        const res = await fetch(`${STUDENT_API}/students`);
-        const students = await res.json();
+        const students = await fetchStudentsSafe();
 
         document.getElementById("studentCount").textContent = students.length;
 
@@ -632,8 +648,7 @@ async function loadStudentCount() {
 /* CLASS COUNT (UNIQUE CLASSES) */
 async function loadClassCount() {
     try {
-        const res = await fetch(`${STUDENT_API}/students`);
-        const students = await res.json();
+        const students = await fetchStudentsSafe();
 
         const unique = new Set();
 
