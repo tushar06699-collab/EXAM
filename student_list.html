@@ -109,7 +109,7 @@ tr:nth-child(even){
 </div>
 
 <script>
-const STUDENT_API = "https://student-backend-117372286918.asia-south1.run.app/";
+const STUDENT_API = (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api") : "/student-api");
 let allStudents = [];
 
 async function loadStudents(){

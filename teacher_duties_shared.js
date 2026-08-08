@@ -3,7 +3,7 @@
     localStorage.getItem("examApiBaseUrl") || "https://exam-backend-117372286918.asia-south1.run.app"
   ).replace(/\/+$/, "");
   var STUDENT_API = String(
-    localStorage.getItem("studentApiBaseUrl") || "https://student-backend-117372286918.asia-south1.run.app"
+    (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? localStorage.getItem("studentApiBaseUrl") : "") || (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api")
   ).replace(/\/+$/, "");
 
   var FALLBACK_ACTIVITIES = [
@@ -2594,7 +2594,7 @@
     }
     if(!classes.length){
       try{
-        var res = await fetch((localStorage.getItem("studentApiBaseUrl") || "https://student-backend-117372286918.asia-south1.run.app").replace(/\/+$/, "") + "/students?session=" + encodeURIComponent(session));
+        var res = await fetch(((location.hostname === "localhost" || location.hostname === "127.0.0.1" ? localStorage.getItem("studentApiBaseUrl") : "") || (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api")).replace(/\/+$/, "") + "/students?session=" + encodeURIComponent(session));
         var data = await res.json().catch(function(){ return {}; });
         var rows = Array.isArray(data) ? data : (Array.isArray(data.students) ? data.students : []);
         classes = Array.from(new Set(rows.map(function(item){ return normalize(item.class_name || item.class); }).filter(Boolean))).sort();
@@ -2669,7 +2669,7 @@
 
   async function loadTeacherSeatingStudents(session, classes){
     dutyState.teacherSeating.classStudentsMap = {};
-    var studentApi = (localStorage.getItem("studentApiBaseUrl") || "https://student-backend-117372286918.asia-south1.run.app").replace(/\/+$/, "");
+    var studentApi = ((location.hostname === "localhost" || location.hostname === "127.0.0.1" ? localStorage.getItem("studentApiBaseUrl") : "") || (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api")).replace(/\/+$/, "");
     for(var i = 0; i < classes.length; i++){
       try{
         var res = await fetch(studentApi + "/students?session=" + encodeURIComponent(session) + "&class_name=" + encodeURIComponent(classes[i]));

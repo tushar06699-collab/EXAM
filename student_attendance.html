@@ -81,7 +81,7 @@ button.primary{margin-top:10px;width:100%;max-width:300px;padding:11px;backgroun
 <script>
 if(localStorage.getItem('role')!=='student') location.href='index.html';
   const API = localStorage.getItem("examApiBaseUrl") || 'https://exam-backend-117372286918.asia-south1.run.app/';
-  const STUDENT_API = localStorage.getItem("studentApiBaseUrl") || "https://student-backend-117372286918.asia-south1.run.app/";
+  const STUDENT_API = (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? localStorage.getItem("studentApiBaseUrl") : "") || (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api") : "/student-api");
 const studentId=localStorage.getItem('student_id');
 if(!studentId) location.href='index.html';
 

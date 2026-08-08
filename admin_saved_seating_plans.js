@@ -2,7 +2,7 @@ const EXAM_API = String(
   localStorage.getItem("examApiBaseUrl") || "https://exam-backend-117372286918.asia-south1.run.app"
 ).replace(/\/+$/, "");
 const STUDENT_API = String(
-  localStorage.getItem("studentApiBaseUrl") || "https://student-backend-117372286918.asia-south1.run.app"
+  (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? localStorage.getItem("studentApiBaseUrl") : "") || (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api")
 ).replace(/\/+$/, "");
 
 const sessionSelect = document.getElementById("sessionSelect");

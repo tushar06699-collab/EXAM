@@ -260,7 +260,7 @@ button:hover { background:#3730a3; }
 </div>
 
 <script>
-const STUDENT_API = "https://student-backend-117372286918.asia-south1.run.app/";
+const STUDENT_API = (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api") : "/student-api");
 const EXAM_API = "https://exam-backend-117372286918.asia-south1.run.app/";
 
 let STUDENTS = [];

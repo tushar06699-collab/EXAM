@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -340,7 +340,7 @@ h3{ font-size:clamp(18px, 2.2vw, 22px); }
 
 <script>
 const EXAM_API = "https://exam-backend-117372286918.asia-south1.run.app/";
-const STUDENT_API = "https://student-backend-117372286918.asia-south1.run.app";
+const STUDENT_API = (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api");
 const CLOUDINARY_ROOT = "https://res.cloudinary.com/djq1jjet6/image/upload/";
 const CLOUDINARY_TEACHER_BASE = CLOUDINARY_ROOT + "school_teachers/";
 

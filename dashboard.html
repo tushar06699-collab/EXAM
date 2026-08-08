@@ -287,7 +287,7 @@ body {
 
 <script>
 const EXAM_API = "https://exam-backend-117372286918.asia-south1.run.app"; 
-const DIRECT_STUDENT_API = "https://student-backend-117372286918.asia-south1.run.app";
+const DIRECT_STUDENT_API = (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api");
 const STUDENT_API = location.hostname === "localhost" || location.hostname === "127.0.0.1"
     ? DIRECT_STUDENT_API
     : `${EXAM_API}/portal`;

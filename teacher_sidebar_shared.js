@@ -3,8 +3,8 @@
     localStorage.getItem('examApiBaseUrl') || 'https://exam-backend-117372286918.asia-south1.run.app'
   ).replace(/\/+$/, '');
   var STUDENT_API_CANDIDATES = [
-    (localStorage.getItem('studentApiBaseUrl') || '').replace(/\/+$/, ''),
-    'https://student-backend-117372286918.asia-south1.run.app',
+    ((location.hostname === 'localhost' || location.hostname === '127.0.0.1' ? localStorage.getItem('studentApiBaseUrl') : '') || '').replace(/\/+$/, ''),
+    (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api"),
     'http://127.0.0.1:8080'
   ].filter(Boolean);
   var CLOUDINARY_ROOT = 'https://res.cloudinary.com/djq1jjet6/image/upload/';
