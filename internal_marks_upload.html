@@ -56,6 +56,7 @@ th{background:#233465;color:white;}
     <select id="subjectSelect"></select>
 
     <div id="maxHint" class="hint"></div>
+    <div style="margin:8px 0;color:#b45309;font-weight:700;">Note: For absent student enter AB. For not applicable subject enter NA. Otherwise enter numeric marks.</div>
 
     <button onclick="loadStudents()">Load Students</button>
     <div id="tableContainer"></div>
@@ -183,7 +184,7 @@ async function loadStudents() {
       <td>${s.rollno || ""}</td>
       <td>${s.student_name || ""}</td>
       <td class="max-cell">${MAX_INTERNAL !== null ? MAX_INTERNAL : "-"}</td>
-      <td><input type="number" data-student-id="${sid}" data-student-name="${s.student_name || ""}" min="0"></td>
+      <td><input type="text" autocapitalize="characters" data-student-id="${sid}" data-student-name="${s.student_name || ""}" placeholder="Marks / AB / NA"></td>
       <td class="percent-cell"></td>
     </tr>`;
   });

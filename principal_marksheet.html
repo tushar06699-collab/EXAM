@@ -345,6 +345,31 @@ function safePhoto(url){
 function getStudentId(s){
   return s._id || s.id || s.student_id || "";
 }
+function markStatus(v){
+  const t = String(v == null ? "" : v).trim().toUpperCase();
+  return t === "AB" || t === "NA" ? t : "";
+}
+function markNumber(v){
+  const st = markStatus(v);
+  if(st) return 0;
+  const n = Number(v);
+  return Number.isFinite(n) ? n : 0;
+}
+function markDisplay(v){
+  const st = markStatus(v);
+  return st || markNumber(v);
+}
+function gradeOf(percent){
+  const pct = Number(percent) || 0;
+  if(pct >= 90) return "A+";
+  if(pct >= 80) return "A";
+  if(pct >= 70) return "B+";
+  if(pct >= 60) return "B";
+  if(pct >= 50) return "C";
+  if(pct >= 40) return "D";
+  if(pct >= 33) return "E";
+  return "F";
+}
 
 async function loadSessions(){
   const r = await fetch(`${EXAM_API}/session/list`);
@@ -482,12 +507,20 @@ async function generateMarksheets(){
     let fail = false;
 
     const rows = subjects.map(sub=>{
-      const m = Number(subs[sub] ?? 0);
+      const mRaw = subs[sub] ?? 0;
+      const mStatus = markStatus(mRaw);
       const maxPerSubject = Number(externalMaxBySubject[sub] || examObj?.total_marks || 100);
-      const internal = allowInternal && (internalMarksBySubject[sub] && internalMarksBySubject[sub][sid] != null)
-        ? Number(internalMarksBySubject[sub][sid])
+      const internalRaw = allowInternal && (internalMarksBySubject[sub] && internalMarksBySubject[sub][sid] != null)
+        ? internalMarksBySubject[sub][sid]
         : 0;
+      const internalStatus = markStatus(internalRaw);
       const internalMax = allowInternal ? Number(internalMaxBySubject[sub] || 0) : 0;
+      const notApplicable = mStatus === "NA" || internalStatus === "NA";
+      if(notApplicable) return "";
+
+      const m = markNumber(mRaw);
+      const internal = markNumber(internalRaw);
+      const absent = mStatus === "AB" || internalStatus === "AB";
       const passMarks = Math.ceil(maxPerSubject * 0.33);
       const subjectTotal = m + (allowInternal ? internal : 0);
       const subjectMax = maxPerSubject + (allowInternal ? internalMax : 0);
@@ -499,16 +532,17 @@ async function generateMarksheets(){
 
       return `<tr class="${subjectPass ? "" : "fail"}">
         <td>${sub}</td>
-        <td>${m}</td>
+        <td>${markDisplay(mRaw)}</td>
         <td>${maxPerSubject}</td>
-        ${allowInternal ? `<td>${internal}</td><td>${internalMax}</td>` : ``}
-        <td>${subjectTotal}</td>
+        ${allowInternal ? `<td>${markDisplay(internalRaw)}</td><td>${internalMax}</td>` : ``}
+        <td>${absent ? "AB" : subjectTotal}</td>
         <td>${subjectMax}</td>
         <td>${subjectPass ? `<span class="status-pill status-pass">PASS</span>` : `<span class="status-pill status-fail">FAIL</span>`}</td>
       </tr>`;
     }).join("");
 
     const percent = totalMax > 0 ? ((total / totalMax) * 100).toFixed(2) : "0.00";
+    const grade = gradeOf(percent);
     const result = fail ? "FAIL" : "PASS";
 
     container.innerHTML += `
@@ -550,6 +584,7 @@ async function generateMarksheets(){
       <div class="summary">
         <div><b>Total:</b> ${total} / ${totalMax}</div>
         <div><b>Percentage:</b> ${percent}%</div>
+        <div><b>Grade:</b> ${grade}</div>
       </div>
 
       <div class="holistic-grid">

@@ -2,334 +2,1163 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Monthly Attendance - School ERP</title>
+<title>Monthly Attendance — Futuristic ERP | P.S. Public School</title>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
-body{margin:0;font-family:Poppins,sans-serif;background:#f2f4f7;display:flex;}
-.sidebar{width:240px;background:#233465;color:white;height:100vh;position:fixed;left:0;top:0;padding-top:20px;}
-.sidebar h2{text-align:center;font-size:22px;margin-bottom:25px;}
-.sidebar a{display:block;padding:12px 20px;color:white;text-decoration:none;font-size:16px;}
-.sidebar a:hover{background:rgba(255,255,255,0.25);}
-.content{margin-left:240px;width:calc(100% - 240px);padding:20px;}
-header{background:#233465;color:#fff;padding:1rem;text-align:center;font-size:1.5rem;border-radius:8px;}
-main{max-width:900px;margin:2rem auto;background:#fff;padding:2rem;border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.1);}
-label{display:block;font-weight:600;margin-top:15px;}
-select,input{width:100%;padding:10px;margin-top:5px;border:1px solid #ccc;border-radius:6px;}
-button{margin-top:20px;width:100%;padding:12px;background:#4f46e5;color:white;border:none;font-size:16px;border-radius:6px;cursor:pointer;}
-button:hover{background:#3730a3;}
-table{width:100%;border-collapse:collapse;margin-top:20px;}
-th,td{border:1px solid #ccc;padding:8px;text-align:center;font-size:13px;}
-th{background:#233465;color:white;}
-.export-btn{background:#f59e0b;margin-top:10px;}
+:root{
+  --bg:#f1f5f9;
+  --bg-soft:#eef2ff;
+  --card:#ffffff;
+  --line:#e2e8f0;
+  --text:#0f172a;
+  --muted:#64748b;
+  --brand:#0f172a;
+  --brand-2:#1e3a8a;
+  --primary:#6366f1;
+  --primary-2:#4f46e5;
+  --accent:#06b6d4;
+  --accent-2:#8b5cf6;
+  --success:#10b981;
+  --danger:#ef4444;
+  --warning:#f59e0b;
+  --radius:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:Poppins,system-ui;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(99,102,241,.18), transparent 60%),
+    radial-gradient(700px 500px at 0% 0%, rgba(6,182,214,.14), transparent 55%),
+    linear-gradient(180deg,#f8fafc 0%,#f1f5f9 100%);
+  color:var(--text);
+  min-height:100vh;
+}
+.bg-orb{
+  position:fixed; inset:auto; pointer-events:none; z-index:0;
+  width:520px;height:520px;border-radius:50%;
+  background:radial-gradient(circle at 30% 30%, rgba(99,102,241,.12), transparent 70%);
+  right:-120px; top:120px; filter:blur(10px);
+}
+.bg-orb2{
+  position:fixed; left:-180px; bottom:-120px; width:640px;height:640px;border-radius:50%;
+  background:radial-gradient(circle at 50% 50%, rgba(6,182,214,.10), transparent 70%);
+  pointer-events:none; filter:blur(8px);
+}
+/* Sidebar */
+.sidebar{
+  width:270px;
+  background:linear-gradient(180deg,#0b1224 0%,#111e3a 55%,#1a2550 100%);
+  color:#cbd5e1;
+  height:100vh;
+  position:fixed; left:0; top:0;
+  padding:18px 16px 16px;
+  overflow:auto;
+  border-right:1px solid rgba(255,255,255,.08);
+  z-index:20;
+}
+.brand{
+  display:flex; gap:12px; align-items:center;
+  padding:12px 10px 16px; border-bottom:1px solid rgba(255,255,255,.08); margin-bottom:14px;
+}
+.brand-logo{
+  width:46px;height:46px;border-radius:13px; background:#fff; display:grid; place-items:center; overflow:hidden;
+  box-shadow:0 10px 24px rgba(0,0,0,.25), inset 0 0 0 1px rgba(255,255,255,.6);
+}
+.brand-logo img{width:42px;height:42px;object-fit:contain}
+.brand h2{margin:0;font-family:Space Grotesk, Poppins; font-size:18px; color:#fff; letter-spacing:.4px; line-height:1}
+.brand p{margin:4px 0 0; font-size:11px; color:#94a3b8; letter-spacing:.8px; text-transform:uppercase}
+.sidebar a{
+  display:flex; align-items:center; gap:10px;
+  padding:12px 12px; margin:6px 0;
+  color:#cbd5e1; text-decoration:none; font-size:13.5px; font-weight:500;
+  border-radius:12px; border:1px solid transparent;
+  transition:.2s;
+}
+.sidebar a i{width:18px; text-align:center; opacity:.9}
+.sidebar a:hover{background:rgba(255,255,255,.08); color:#fff; border-color:rgba(255,255,255,.06); transform:translateX(2px)}
+.sidebar a.active{
+  background:linear-gradient(135deg, rgba(99,102,241,.95), rgba(6,182,214,.9));
+  color:#fff; box-shadow:0 10px 18px rgba(79,70,229,.35);
+  border-color:rgba(255,255,255,.18);
+}
+.sidebar-foot{
+  margin-top:18px; padding:12px; border-radius:14px;
+  background:linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
+  border:1px solid rgba(255,255,255,.08);
+}
+.sidebar-foot h4{margin:0 0 4px; color:#fff; font-size:12px}
+.sidebar-foot p{margin:0; font-size:11px; color:#94a3b8; line-height:1.5}
+.menu-toggle{
+  display:none; position:fixed; top:14px; left:14px; z-index:30;
+  width:44px;height:44px;border-radius:12px; border:1px solid rgba(15,23,42,.12);
+  background:#fff; color:#0f172a; box-shadow:0 8px 20px rgba(15,23,42,.12); cursor:pointer;
+}
+.backdrop{display:none; position:fixed; inset:0; background:rgba(2,6,23,.45); backdrop-filter:blur(4px); z-index:15}
+
+/* Content */
+.content{
+  margin-left:270px; width:calc(100% - 270px);
+  padding:22px 22px 28px; position:relative; z-index:1;
+}
+.topbar{
+  display:flex; justify-content:space-between; gap:14px; align-items:center; flex-wrap:wrap;
+  background:rgba(255,255,255,.78);
+  backdrop-filter:blur(16px);
+  border:1px solid rgba(226,232,240,.9);
+  border-radius:18px;
+  padding:14px 16px;
+  box-shadow:0 10px 28px rgba(15,23,42,.06);
+}
+.topbar-left{ display:flex; gap:12px; align-items:center; flex-wrap:wrap}
+.topbar h1{
+  margin:0; font-family:Space Grotesk;
+  font-size:22px; font-weight:700; letter-spacing:-.3px; color:#0f172a;
+  display:flex; align-items:center; gap:10px;
+}
+.topbar h1 span{font-size:11px; background:linear-gradient(135deg,#6366f1,#06b6d4); color:#fff; padding:4px 8px; border-radius:999px; font-family:Poppins; letter-spacing:.6px}
+.topbar p{margin:3px 0 0; color:#64748b; font-size:12px}
+.topbar-actions{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.chip{
+  display:inline-flex; align-items:center; gap:8px;
+  padding:8px 12px; border-radius:999px;
+  background:#0f172a; color:#fff; font-size:12px; font-weight:600;
+  box-shadow:0 6px 14px rgba(15,23,42,.18);
+}
+.chip i{opacity:.9}
+
+/* Cards */
+.grid{ display:grid; grid-template-columns: 1.1fr .9fr; gap:16px; margin-top:16px}
+@media(max-width:1100px){ .grid{grid-template-columns:1fr} }
+.card{
+  background:rgba(255,255,255,.88);
+  backdrop-filter:blur(14px);
+  border:1px solid rgba(226,232,240,.95);
+  border-radius:18px;
+  box-shadow:0 12px 32px rgba(15,23,42,.06);
+  overflow:hidden;
+}
+.card-head{
+  padding:16px 18px 14px;
+  display:flex; justify-content:space-between; align-items:center; gap:12px;
+  border-bottom:1px solid #eef2f7;
+  background:linear-gradient(180deg, rgba(248,250,252,.9), rgba(255,255,255,0));
+}
+.card-head h3{margin:0; font-size:14px; font-weight:700; color:#0f172a; display:flex; align-items:center; gap:8px}
+.card-head h3 i{width:28px;height:28px; display:grid; place-items:center; border-radius:9px; background:linear-gradient(135deg,#6366f1,#06b6d4); color:#fff; font-size:12px}
+.card-head p{margin:0; font-size:11px; color:#64748b}
+.card-body{padding:16px 18px 18px}
+
+.filters{
+  display:grid; grid-template-columns:repeat(3,1fr); gap:12px;
+}
+@media(max-width:700px){.filters{grid-template-columns:1fr}}
+.field label{
+  display:flex; align-items:center; gap:6px;
+  font-size:11px; font-weight:700; letter-spacing:.7px; text-transform:uppercase; color:#334155; margin-bottom:6px;
+}
+.field label i{color:#6366f1}
+.field select, .field input{
+  width:100%; padding:11px 12px;
+  border:1px solid #e2e8f0; border-radius:12px;
+  background:#fff; font:inherit; font-size:13px; color:#0f172a;
+  outline:none; transition:.18s;
+  box-shadow:0 1px 0 rgba(15,23,42,.02);
+}
+.field select:focus, .field input:focus{border-color:#818cf8; box-shadow:0 0 0 4px rgba(99,102,241,.12)}
+.actions{ display:flex; gap:10px; flex-wrap:wrap; margin-top:14px}
+.btn{
+  appearance:none; border:none; cursor:pointer;
+  padding:11px 14px; border-radius:12px;
+  font:inherit; font-size:13px; font-weight:700;
+  display:inline-flex; align-items:center; gap:8px; justify-content:center;
+  transition:.2s; white-space:nowrap;
+}
+.btn-primary{
+  background:linear-gradient(135deg,#4f46e5 0%,#6366f1 40%,#06b6d4 100%);
+  color:#fff; box-shadow:0 12px 22px rgba(79,70,229,.28), inset 0 1px 0 rgba(255,255,255,.3);
+}
+.btn-primary:hover{transform:translateY(-1px); box-shadow:0 16px 28px rgba(79,70,229,.32)}
+.btn-dark{background:#0f172a; color:#fff; box-shadow:0 8px 18px rgba(15,23,42,.18)}
+.btn-dark:hover{background:#111e3a}
+.btn-ghost{background:#fff; color:#0f172a; border:1px solid #e2e8f0}
+.btn-ghost:hover{background:#f8fafc}
+.btn-wide{width:100%}
+.btn:active{transform:translateY(0px)}
+.btn .glow{position:relative}
+.pulse{position:relative}
+.pulse:after{
+  content:""; position:absolute; inset:-6px; border-radius:999px;
+  border:1px solid rgba(99,102,241,.35); animation:pulse 1.8s infinite;
+}
+@keyframes pulse{0%{transform:scale(.92); opacity:1} 100%{transform:scale(1.12); opacity:0}}
+
+/* Futuristic headline inside card */
+.hero-mini{
+  display:flex; gap:14px; align-items:center;
+  padding:12px; border-radius:14px;
+  background:linear-gradient(135deg, #0f172a 0%, #1e293b 55%, #1e3a8a 100%);
+  color:#e2e8f0; position:relative; overflow:hidden; margin-bottom:14px;
+}
+.hero-mini:before{
+  content:""; position:absolute; inset:auto -40px -40px auto; width:180px;height:180px;
+  background:radial-gradient(circle at center, rgba(99,102,241,.32), transparent 70%);
+}
+.hero-mini img{width:42px;height:42px;border-radius:12px; background:#fff; padding:6px; object-fit:contain; position:relative; z-index:1}
+.hero-mini h4{margin:0; color:#fff; font-size:13px; font-weight:800; letter-spacing:.3px}
+.hero-mini p{margin:2px 0 0; font-size:11px; color:#94a3b8}
+.hero-mini .mini-stat{
+  margin-left:auto; text-align:right; position:relative; z-index:1;
+  background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.12);
+  padding:8px 10px; border-radius:12px; backdrop-filter:blur(8px);
+}
+.hero-mini .mini-stat b{color:#fff; font-size:13px}
+
+/* Stats row */
+.stats{
+  display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:12px 0 14px;
+}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.stats{grid-template-columns:1fr}}
+.stat{
+  padding:12px; border-radius:14px; border:1px solid #e2e8f0; background:linear-gradient(180deg,#fff, #f8fafc);
+  display:flex; gap:10px; align-items:center;
+}
+.stat i{width:36px;height:36px; display:grid; place-items:center; border-radius:10px; color:#fff; font-size:14px; flex-shrink:0}
+.stat:nth-child(1) i{background:linear-gradient(135deg,#6366f1,#8b5cf6)}
+.stat:nth-child(2) i{background:linear-gradient(135deg,#06b6d4,#22d3ee)}
+.stat:nth-child(3) i{background:linear-gradient(135deg,#10b981,#34d399)}
+.stat:nth-child(4) i{background:linear-gradient(135deg,#f59e0b,#f97316)}
+.stat b{font-size:18px; line-height:1}
+.stat span{font-size:11px; color:#64748b; font-weight:600; text-transform:uppercase; letter-spacing:.5px}
+.stat small{display:block; color:#94a3b8; font-size:11px; margin-top:2px}
+
+/* Table */
+.table-wrap{
+  border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; background:#fff;
+  box-shadow:0 8px 22px rgba(15,23,42,.04);
+}
+.table-scroll{overflow:auto; max-height:66vh}
+.table-scroll::-webkit-scrollbar{height:8px;width:8px}
+.table-scroll::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:999px}
+table{width:100%; border-collapse:separate; border-spacing:0; font-size:12px; min-width:900px}
+th,td{padding:8px 6px; text-align:center; border-bottom:1px solid #f1f5f9; white-space:nowrap}
+th{
+  position:sticky; top:0; z-index:2;
+  background:linear-gradient(180deg,#0f172a 0%,#1e293b 100%);
+  color:#e2e8f0; font-size:10px; letter-spacing:.6px; text-transform:uppercase; font-weight:700;
+  border-bottom:1px solid #0f172a;
+}
+th:first-child, td:first-child{position:sticky; left:0; z-index:3; background:#fff}
+th:nth-child(2), td:nth-child(2){position:sticky; left:54px; z-index:3; background:#fff}
+th:nth-child(3), td:nth-child(3){position:sticky; left:152px; z-index:3; background:#fff; box-shadow:4px 0 12px rgba(15,23,42,.06)}
+th:first-child, th:nth-child(2), th:nth-child(3){background:#0f172a !important; color:#fff; z-index:4}
+td:nth-child(2){text-align:center; padding:4px}
+td .stu{ display:flex; gap:10px; align-items:center; text-align:left}
+td .stu img{width:44px;height:44px;border-radius:12px; object-fit:cover; border:2px solid #e2e8f0; background:#f1f5f9; box-shadow:0 2px 8px rgba(15,23,42,.08)}
+td .stu b{font-size:11px; color:#0f172a}
+td .stu small{display:block; font-size:10px; color:#64748b}
+.badge{
+  display:inline-flex; align-items:center; justify-content:center;
+  min-width:26px;height:22px; padding:0 6px; border-radius:999px;
+  font-size:11px; font-weight:800; letter-spacing:.3px;
+}
+.badge-P{background:#dcfce7; color:#166534; border:1px solid #bbf7d0}
+.badge-A{background:#fee2e2; color:#991b1b; border:1px solid #fecaca}
+.badge-L{background:#fef9c3; color:#854d0e; border:1px solid #fde68a}
+.badge--{background:#f1f5f9; color:#94a3b8; border:1px solid #e2e8f0}
+.sum-P{background:#ecfdf5; color:#065f46; font-weight:800}
+.sum-A{background:#fef2f2; color:#991b1b; font-weight:800}
+.sum-L{background:#fefce8; color:#854d0e; font-weight:800}
+.legend{display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 2px 0; font-size:11px; color:#475569}
+.legend span{display:inline-flex; gap:6px; align-items:center}
+.legend i{width:10px;height:10px;border-radius:999px; display:inline-block}
+
+/* Empty */
+.empty{
+  padding:28px 18px; text-align:center; color:#64748b;
+}
+.empty i{width:44px;height:44px; display:grid; place-items:center; margin:0 auto 10px; border-radius:12px; background:#eef2ff; color:#6366f1}
+
+/* Toast */
+.toast{
+  position:fixed; right:16px; bottom:16px; z-index:50;
+  background:#0f172a; color:#fff; padding:12px 14px; border-radius:12px;
+  box-shadow:0 16px 32px rgba(15,23,42,.22); font-size:13px; display:none; max-width:360px;
+}
+.toast.show{display:flex; gap:10px; align-items:center; animation:slideIn .3s ease}
+.toast i{color:#22d3ee}
+@keyframes slideIn{from{transform:translateY(10px);opacity:0}to{transform:translateY(0);opacity:1}}
+
+/* Progress overlay */
+.overlay{
+  position:fixed; inset:0; z-index:60; display:none;
+  background:rgba(2,6,23,.55); backdrop-filter:blur(8px);
+  align-items:center; justify-content:center; padding:18px;
+}
+.overlay.show{display:flex}
+.progress-card{
+  width:min(560px, 100%); background:#fff; border-radius:18px; padding:18px;
+  border:1px solid #e2e8f0; box-shadow:0 20px 50px rgba(0,0,0,.2);
+}
+.progress-head{display:flex; justify-content:space-between; align-items:center; gap:10px}
+.progress-head h4{margin:0; font-size:14px}
+.progress-bar{height:10px; background:#eef2ff; border-radius:999px; overflow:hidden; margin:12px 0}
+.progress-bar div{height:100%; width:0%; background:linear-gradient(90deg,#6366f1,#06b6d4); border-radius:999px; transition:.3s}
+.progress-meta{display:flex; justify-content:space-between; font-size:11px; color:#64748b}
+
+/* Responsive sidebar toggle */
+@media(max-width:900px){
+  .menu-toggle{display:grid; place-items:center}
+  .sidebar{transform:translateX(-110%); transition:.22s}
+  .sidebar.open{transform:translateX(0)}
+  .backdrop.show{display:block}
+  .content{margin-left:0; width:100%; padding:68px 14px 20px}
+  .topbar{padding:12px}
+  .table-scroll{max-height:none}
+}
 </style>
 </head>
-
 <body>
+<div class="bg-orb"></div><div class="bg-orb2"></div>
+<button class="menu-toggle" id="menuToggle"><i class="fa-solid fa-bars"></i></button>
+<div class="backdrop" id="backdrop"></div>
 
-<div class="sidebar">
-<h2>School ERP</h2>
-<a href="dashboard.html">Dashboard</a>
-<a href="admin_attendence.html">Attendance Upload</a>
-<a href="view_attendence.html" style="background:rgba(255,255,255,0.25);">Monthly Attendance</a>
+<div class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brand-logo"><img src="images/school_logo.png" onerror="this.src='images/logo1.png'" alt="logo"></div>
+    <div>
+      <h2>SCHOOL ERP</h2>
+      <p>Futuristic • Secure • Smart</p>
+    </div>
+  </div>
+  <a href="dashboard.html"><i class="fa-solid fa-table-columns"></i> Dashboard</a>
+  <a href="admin_attendence.html"><i class="fa-solid fa-clipboard-user"></i> Attendance Upload</a>
+  <a href="view_attendence.html" class="active"><i class="fa-solid fa-calendar-check"></i> Monthly Attendance</a>
+  <a href="admin_notice.html"><i class="fa-solid fa-bell"></i> Notices</a>
+  <a href="teachers.html"><i class="fa-solid fa-chalkboard-user"></i> Teachers</a>
+  <a href="student_list.html"><i class="fa-solid fa-users"></i> Students</a>
+  <div class="sidebar-foot">
+    <h4><i class="fa-solid fa-sparkles" style="color:#22d3ee"></i> Futuristic View</h4>
+    <p>Glass-morphism • Neon gradients • Class-wise PDF with student photos, school branding & analytics.</p>
+  </div>
+  <div style="margin-top:12px; display:flex; gap:8px">
+    <span style="font-size:11px; color:#94a3b8"><i class="fa-solid fa-shield-halved"></i> Session synced</span>
+    <span id="sideSession" style="margin-left:auto; background:rgba(255,255,255,.08); padding:4px 8px; border-radius:999px; font-size:11px; border:1px solid rgba(255,255,255,.08)">—</span>
+  </div>
 </div>
 
 <div class="content">
-<header>Monthly Attendance</header>
+  <div class="topbar">
+    <div class="topbar-left">
+      <h1><i class="fa-solid fa-wand-magic-sparkles" style="color:#6366f1"></i> Monthly Attendance <span>FUTURISTIC 2026</span></h1>
+      <p>Live sync • Photo-aware • Class-wise pro PDFs • P.S. Public School</p>
+    </div>
+    <div class="topbar-actions">
+      <div class="chip"><i class="fa-solid fa-building-columns"></i> P.S. Public School</div>
+      <div class="chip" style="background:linear-gradient(135deg,#6366f1,#06b6d4)"><i class="fa-regular fa-calendar"></i> <span id="todayChip">—</span></div>
+    </div>
+  </div>
 
-<main>
-<label>Session</label>
-<select id="sessionSelect"></select>
+  <div class="grid">
+    <section class="card">
+      <div class="card-head">
+        <h3><i class="fa-solid fa-sliders"></i> Filters & Actions</h3>
+        <p id="filterHint">Select session • class • month</p>
+      </div>
+      <div class="card-body">
+        <div class="hero-mini">
+          <img src="images/school_logo.png" onerror="this.src='images/logo1.png'" alt="logo">
+          <div>
+            <h4>P.S. Public School • Attendance Intelligence</h4>
+            <p>Session-aware • Photo-linked • Export-ready</p>
+          </div>
+          <div class="mini-stat">
+            <div style="font-size:10px; letter-spacing:.7px; opacity:.8; text-transform:uppercase">Selected Month</div>
+            <b id="heroMonth">—</b>
+          </div>
+        </div>
 
-<label>Class</label>
-<select id="classSelect"></select>
+        <div class="filters">
+          <div class="field">
+            <label><i class="fa-solid fa-layer-group"></i> Session</label>
+            <select id="sessionSelect"></select>
+          </div>
+          <div class="field">
+            <label><i class="fa-solid fa-graduation-cap"></i> Class</label>
+            <select id="classSelect"></select>
+          </div>
+          <div class="field">
+            <label><i class="fa-regular fa-calendar"></i> Month</label>
+            <input type="month" id="monthSelect">
+          </div>
+        </div>
 
-<label>Month</label>
-<input type="month" id="monthSelect">
+        <div class="actions">
+          <button class="btn btn-primary" style="flex:1.2" onclick="loadAttendance()"><i class="fa-solid fa-bolt"></i> Load Attendance</button>
+          <button class="btn btn-ghost" onclick="clearView()"><i class="fa-solid fa-eraser"></i> Clear</button>
+        </div>
 
-<button onclick="loadAttendance()">Load Attendance</button>
+        <div class="actions" style="margin-top:10px">
+          <button class="btn btn-ghost" style="flex:1" onclick="exportCSV()"><i class="fa-solid fa-file-csv" style="color:#10b981"></i> Export CSV</button>
+          <button class="btn btn-dark" style="flex:1" onclick="exportPDF()"><i class="fa-solid fa-file-pdf" style="color:#22d3ee"></i> Export PDF (Class)</button>
+        </div>
 
-<div id="tableContainer"></div>
-<button onclick="exportCSV()" class="export-btn">Export CSV</button>
-<button onclick="exportPDF()" class="export-btn">Export PDF</button>
-</main>
+        <div style="margin-top:12px; padding:10px 12px; border-radius:12px; background:linear-gradient(135deg, rgba(99,102,241,.10), rgba(6,182,214,.10)); border:1px solid rgba(99,102,241,.15); display:flex; gap:10px; align-items:center">
+          <div style="width:38px;height:38px;border-radius:10px; background:linear-gradient(135deg,#4f46e5,#06b6d4); display:grid; place-items:center; color:#fff"><i class="fa-solid fa-rocket"></i></div>
+          <div style="flex:1">
+            <div style="font-size:12px; font-weight:800; color:#0f172a">Download ALL Classes — Separate Futuristic PDFs</div>
+            <div style="font-size:11px; color:#475569">One PDF per class • Only marked days • Larger photos • School branding • Class-named files</div>
+          </div>
+          <button class="btn btn-primary pulse" id="downloadAllBtn" onclick="downloadAllClassesPDF()" style="padding:12px 16px; border-radius:999px">
+            <i class="fa-solid fa-layer-group"></i> All Classes PDFs
+          </button>
+        </div>
+        <div class="legend" style="margin-top:10px">
+          <span><i style="background:#10b981"></i> P Present</span>
+          <span><i style="background:#ef4444"></i> A Absent</span>
+          <span><i style="background:#f59e0b"></i> L Leave</span>
+          <span style="color:#94a3b8">• Photos auto-fallback • Works offline after load</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head">
+        <h3><i class="fa-solid fa-chart-line"></i> Live Overview</h3>
+        <span id="overviewBadge" style="font-size:11px; background:#0f172a; color:#fff; padding:6px 10px; border-radius:999px">No data yet</span>
+      </div>
+      <div class="card-body">
+        <div class="stats" id="statsRow">
+          <div class="stat"><i class="fa-solid fa-users"></i><div><b id="statStudents">—</b><span>Students</span><small id="statClassName">Select class</small></div></div>
+          <div class="stat"><i class="fa-solid fa-calendar-days"></i><div><b id="statDays">—</b><span>Days in month</span><small id="statMonthLabel">—</small></div></div>
+          <div class="stat"><i class="fa-solid fa-chart-simple"></i><div><b id="statAvg">—</b><span>Avg. present %</span><small>Class average</small></div></div>
+          <div class="stat"><i class="fa-solid fa-file-pdf"></i><div><b id="statReady">Ready</b><span>Exports</span><small>CSV + PDF + All-PDF</small></div></div>
+        </div>
+        <div style="padding:12px; border-radius:12px; border:1px dashed #e2e8f0; background:#f8fafc; display:flex; gap:10px; align-items:center">
+          <i class="fa-solid fa-circle-info" style="color:#6366f1"></i>
+          <div style="font-size:12px; color:#334155; line-height:1.5">
+            <b>Pro tip:</b> <b>All Classes PDFs</b> generates <b>separate files</b> per class (named with class), hides unmarked days automatically & uses large student photos — perfect for sharing class-wise records.
+          </div>
+        </div>
+        <div id="classMeta" style="margin-top:12px; display:none; padding:10px 12px; border-radius:12px; background:#fff; border:1px solid #e2e8f0; font-size:12px; color:#475569"></div>
+      </div>
+    </section>
+  </div>
+
+  <section class="card" style="margin-top:16px">
+    <div class="card-head">
+      <h3><i class="fa-solid fa-table"></i> Attendance Register</h3>
+      <div style="display:flex; gap:8px; align-items:center">
+        <span id="tableTitle" style="font-size:12px; color:#64748b">No class loaded</span>
+        <button class="btn btn-ghost" style="padding:7px 10px; font-size:12px" onclick="document.getElementById('tableScroll').scrollLeft=0"><i class="fa-solid fa-left-long"></i> Start</button>
+      </div>
+    </div>
+    <div id="tableContainer" class="table-wrap">
+      <div class="empty">
+        <i class="fa-solid fa-calendar-check"></i>
+        <div style="font-weight:700; color:#0f172a">No attendance loaded yet</div>
+        <div style="font-size:12px; margin-top:4px">Choose session, class and month then click <b>Load Attendance</b>. Your futuristic register will appear here with photos and analytics.</div>
+      </div>
+    </div>
+    <div class="legend" style="padding:10px 14px 14px">
+      <span><i style="background:#dcfce7; border:1px solid #bbf7d0"></i> Present</span>
+      <span><i style="background:#fee2e2; border:1px solid #fecaca"></i> Absent</span>
+      <span><i style="background:#fef9c3; border:1px solid #fde68a"></i> Leave</span>
+      <span><i style="background:#f1f5f9; border:1px solid #e2e8f0"></i> Not marked (-)</span>
+    </div>
+  </section>
+
+  <div style="text-align:center; margin:16px 0 4px; font-size:11px; color:#94a3b8">
+    © 2026 P.S. Public School • Futuristic ERP • Crafted for clarity • <span id="footMonth">—</span>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i> <span id="toastMsg">Done</span></div>
+
+<div class="overlay" id="progressOverlay">
+  <div class="progress-card">
+    <div class="progress-head">
+      <h4><i class="fa-solid fa-spinner fa-spin" style="color:#6366f1"></i> Generating Futuristic PDF…</h4>
+      <span id="progressPercent" style="font-weight:800; color:#4f46e5">0%</span>
+    </div>
+    <div class="progress-bar"><div id="progressBar"></div></div>
+    <div class="progress-meta">
+      <span id="progressText">Preparing…</span>
+      <span id="progressSub">Please wait — embedding photos & analytics</span>
+    </div>
+    <div id="progressLog" style="margin-top:10px; max-height:140px; overflow:auto; background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:8px; font-size:11px; color:#475569; display:none"></div>
+  </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 <script>
-const STUDENT_API = (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? (location.hostname === "localhost" || location.hostname === "127.0.0.1" ? "https://student-backend-117372286918.asia-south1.run.app" : "/student-api") : "/student-api");
-const ATTENDANCE_API = "https://exam-backend-117372286918.asia-south1.run.app/";
+const EXAM_API = "https://exam-backend-117372286918.asia-south1.run.app";
+const ATTENDANCE_API = EXAM_API + "/";
+const IS_FILE_PROTOCOL = location.protocol === "file:";
+// When opened directly from disk (file://), relative "/student-api" cannot work and the
+// student backend blocks the null origin. Use the exam backend's students endpoint instead.
+const STUDENT_API = IS_FILE_PROTOCOL
+  ? EXAM_API + "/portal"
+  : (location.hostname === "localhost" || location.hostname === "127.0.0.1"
+      ? "https://student-backend-117372286918.asia-south1.run.app"
+      : "/student-api");
+const SCHOOL_NAME = "P.S. Public School";
+const SCHOOL_TAGLINE = "Recognized Senior Secondary • Excellence • Discipline • Innovation";
+const DEFAULT_AVATAR_DATA = "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="80" height="80"><rect width="80" height="80" rx="40" fill="#e2e8f0"/><text x="40" y="50" text-anchor="middle" fill="#6366f1" font-size="34" font-family="Arial">👤</text></svg>');
+// Inline copy of the school logo. When the page runs from file://, html2canvas cannot
+// read local images (browser blocks them as cross-origin), so we embed the logo as a
+// data URI instead of pointing at images/*.png.
+const LOGO_LOCAL_DATA = "data:image/png;base64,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";
+// file:// pages cannot be read by html2canvas (the browser blocks local images as
+// cross-origin), so switch the logo and fallback photo to inline data URIs there.
+const LOGO_SRC = IS_FILE_PROTOCOL ? LOGO_LOCAL_DATA : "images/school_logo.png";
+const LOGO_FALLBACK = IS_FILE_PROTOCOL ? LOGO_LOCAL_DATA : "images/logo1.png";
+const FALLBACK_PHOTO = IS_FILE_PROTOCOL ? DEFAULT_AVATAR_DATA : "images/default.png";
 
 const sessionSelect = document.getElementById("sessionSelect");
 const classSelect = document.getElementById("classSelect");
 const monthSelect = document.getElementById("monthSelect");
+const heroMonth = document.getElementById("heroMonth");
+const todayChip = document.getElementById("todayChip");
+const sideSession = document.getElementById("sideSession");
+const tableTitle = document.getElementById("tableTitle");
+const overviewBadge = document.getElementById("overviewBadge");
 
-/* ================= AUTO MONTH ================= */
-window.addEventListener("DOMContentLoaded", () => {
-    const d = new Date();
-    const y = d.getFullYear();
-    const m = String(d.getMonth()+1).padStart(2,"0");
-    monthSelect.value = `${y}-${m}`;
-    monthSelect.max = `${y}-${m}`;
-});
+// Toast
+function toast(msg, ok=true){
+  const t=document.getElementById("toast"), m=document.getElementById("toastMsg");
+  m.textContent=msg; t.classList.add("show"); t.style.borderLeft = ok ? "4px solid #10b981" : "4px solid #ef4444";
+  setTimeout(()=>t.classList.remove("show"), 2600);
+}
 
+// Date chips
+(function initDate(){
+  const d=new Date();
+  const y=d.getFullYear(), m=String(d.getMonth()+1).padStart(2,"0"), day=String(d.getDate()).padStart(2,"0");
+  const monthVal = `${y}-${m}`;
+  monthSelect.value = monthVal;
+  monthSelect.max = monthVal;
+  heroMonth.textContent = d.toLocaleDateString("en-IN",{month:"long", year:"numeric"});
+  todayChip.textContent = `${day} ${d.toLocaleDateString("en-IN",{month:"short"})} ${y}`;
+  document.getElementById("footMonth").textContent = d.toLocaleDateString("en-IN",{month:"long", year:"numeric"});
+  monthSelect.addEventListener("change",()=>{
+    const [yy,mm]=monthSelect.value.split("-");
+    if(yy&&mm){
+      const dt=new Date(yy,mm-1,1);
+      heroMonth.textContent = dt.toLocaleDateString("en-IN",{month:"long", year:"numeric"});
+      document.getElementById("statMonthLabel").textContent = heroMonth.textContent;
+    }
+  });
+})();
+
+// Sidebar toggle
+const sidebar=document.getElementById("sidebar"), backdrop=document.getElementById("backdrop"), menuToggle=document.getElementById("menuToggle");
+function openSide(){sidebar.classList.add("open"); backdrop.classList.add("show")}
+function closeSide(){sidebar.classList.remove("open"); backdrop.classList.remove("show")}
+menuToggle.addEventListener("click", openSide); backdrop.addEventListener("click", closeSide);
+window.addEventListener("resize",()=>{ if(window.innerWidth>900){backdrop.classList.remove("show"); sidebar.classList.remove("open")} });
+
+function clearView(){
+  document.getElementById("tableContainer").innerHTML = `<div class="empty"><i class="fa-solid fa-calendar-check"></i><div style="font-weight:700; color:#0f172a">Cleared</div><div style="font-size:12px; margin-top:4px">Select again and load attendance.</div></div>`;
+  tableTitle.textContent="No class loaded"; overviewBadge.textContent="No data yet";
+  document.getElementById("statStudents").textContent="—"; document.getElementById("statDays").textContent="—"; document.getElementById("statAvg").textContent="—";
+  document.getElementById("classMeta").style.display="none";
+}
+
+function formatMonthLabel(val){
+  if(!val) return "—";
+  const [y,m]=val.split("-"); const d=new Date(y,m-1,1);
+  return d.toLocaleDateString("en-IN",{month:"long", year:"numeric"});
+}
+function safePhoto(url){
+  const u=String(url||"").trim();
+  if(!u) return FALLBACK_PHOTO;
+  // When opened from disk, relative/local photo paths cannot be rendered by html2canvas
+  // (browser blocks file:// images as cross-origin). Use the inline avatar instead.
+  if(IS_FILE_PROTOCOL && !/^(https?:|data:|blob:)/i.test(u)) return FALLBACK_PHOTO;
+  return u;
+}
+function getStudentId(s){
+  return (typeof s._id === "string") ? s._id : (s._id && s._id.$oid ? s._id.$oid : (s.id || s.student_id || ""));
+}
+function imgToUsable(src){
+  return new Promise(resolve=>{
+    if(!src || src===FALLBACK_PHOTO) return resolve(src);
+    // Try to preload to detect CORS failure; fallback to default.png
+    const im=new Image();
+    im.crossOrigin="anonymous";
+    im.onload=()=>resolve(src);
+    im.onerror=()=>resolve(FALLBACK_PHOTO);
+    im.src=src;
+    setTimeout(()=>resolve(src), 900);
+  });
+}
 /* ================= LOAD SESSIONS ================= */
 async function loadSessions(){
+  try{
     const res = await fetch(`${ATTENDANCE_API}/session/list`);
     const data = await res.json();
-
     sessionSelect.innerHTML = `<option value="">Select Session</option>`;
-    if(data.sessions){
-
-    // FORCE_LATEST_SESSION
-    if (Array.isArray(data.sessions) && data.sessions.length) {
+    if(data.sessions && data.sessions.length){
+      if (Array.isArray(data.sessions) && data.sessions.length) {
         const latest = data.sessions[data.sessions.length - 1];
-        if (latest) {
-            localStorage.setItem('session', latest);
-        }
+        if (latest) localStorage.setItem('session', latest);
+      }
+      data.sessions.forEach(s=>{ sessionSelect.innerHTML += `<option value="${s}">${s}</option>`; });
+      sessionSelect.value = data.sessions[data.sessions.length - 1];
+      sideSession.textContent = sessionSelect.value;
+      loadClasses();
+    } else {
+      sessionSelect.innerHTML = `<option value="">No Sessions</option>`;
     }
-        data.sessions.forEach(s=>{
-            sessionSelect.innerHTML += `<option value="${s}">${s}</option>`;
-        });
-        sessionSelect.value = data.sessions[data.sessions.length - 1];
-        loadClasses();
-    }
+  }catch(e){
+    console.error(e); toast("Failed to load sessions", false);
+  }
 }
 loadSessions();
-sessionSelect.addEventListener("change", loadClasses);
+sessionSelect.addEventListener("change", ()=>{ sideSession.textContent = sessionSelect.value || "—"; loadClasses(); });
 
 /* ================= LOAD CLASSES ================= */
 async function loadClasses(){
-    const session = sessionSelect.value;
-    if(!session) return;
-
+  const session = sessionSelect.value;
+  if(!session) return;
+  classSelect.innerHTML = `<option>Loading…</option>`;
+  try{
     const res = await fetch(`${STUDENT_API}/students?session=${session}`);
     const raw = await res.json();
     const students = Array.isArray(raw) ? raw : raw.students || [];
-
-    const classes = [...new Set(students.map(s=>s.class_name).filter(Boolean))];
-    classSelect.innerHTML = `<option value="">Select Class</option>` +
-        classes.map(c=>`<option value="${c}">${c}</option>`).join("");
+    const classes = [...new Set(students.map(s=> (s.class_name||"").trim()).filter(Boolean))].sort((a,b)=> a.localeCompare(b, undefined,{numeric:true}));
+    classSelect.innerHTML = `<option value="">Select Class</option>` + classes.map(c=>`<option value="${c}">${c}</option>`).join("");
+    if(classes.length===0) toast("No classes in session", false);
+  }catch(e){
+    classSelect.innerHTML = `<option value="">Failed to load</option>`;
+  }
 }
 
-/* ================= LOAD ATTENDANCE ================= */
+/* ================= LOAD ATTENDANCE (MODERN TABLE WITH PHOTOS) ================= */
 async function loadAttendance(){
-    const session = sessionSelect.value;
-    const cls = classSelect.value;
-    const month = monthSelect.value;
-
-    if(!session || !cls || !month){
-        alert("Select session, class and month");
-        return;
-    }
-
-    const [year, mon] = month.split("-");
-    const daysInMonth = new Date(year, mon, 0).getDate();
-
+  const session = sessionSelect.value;
+  const cls = classSelect.value;
+  const month = monthSelect.value;
+  if(!session || !cls || !month){ toast("Select session, class and month", false); return; }
+  const [year, mon] = month.split("-");
+  const daysInMonth = new Date(year, mon, 0).getDate();
+  document.getElementById("statDays").textContent = daysInMonth;
+  document.getElementById("statMonthLabel").textContent = formatMonthLabel(month);
+  tableTitle.textContent = `${cls} • ${formatMonthLabel(month)} • ${session} • ${daysInMonth} days`;
+  overviewBadge.textContent = `Loading ${cls}…`;
+  document.getElementById("tableContainer").innerHTML = `<div class="empty"><i class="fa-solid fa-spinner fa-spin"></i><div>Loading attendance for <b>${cls}</b> — ${formatMonthLabel(month)}…</div><div style="font-size:11px; color:#94a3b8; margin-top:6px">Fetching ${daysInMonth} days × students • Photos linked</div></div>`;
+  try{
     const sr = await fetch(`${STUDENT_API}/students?session=${session}`);
     const rawStudents = await sr.json();
     const students = Array.isArray(rawStudents) ? rawStudents : rawStudents.students || [];
-const classStudents = students
-    .filter(s => s.class_name === cls)
-    .sort((a, b) => {
-        const ra = parseInt(a.rollno) || 0;
-        const rb = parseInt(b.rollno) || 0;
-        return ra - rb;
-    });
+    const classStudents = students.filter(s => (s.class_name||"").trim() === cls).sort((a,b)=> (parseInt(a.rollno)||0)-(parseInt(b.rollno)||0));
+    if(!classStudents.length){ document.getElementById("tableContainer").innerHTML = `<div class="empty"><i class="fa-solid fa-users-slash"></i><div>No students found in ${cls}</div></div>`; overviewBadge.textContent="No students"; return; }
 
-    if(!classStudents.length){
-        alert("No students found");
-        return;
-    }
-
+    // Build map
     let attendanceMap = {};
-
+    let photoMap = {};
     classStudents.forEach(s=>{
-const sid = (typeof s._id === "string") ? s._id : (s._id && s._id.$oid ? s._id.$oid : (s.id || s.student_id || ""));
-        attendanceMap[sid] = {
-            name: s.student_name,
-            roll: s.rollno || "-"
-        };
-        for(let d=1; d<=daysInMonth; d++){
-            attendanceMap[sid][`${year}-${mon}-${String(d).padStart(2,"0")}`] = "-";
-        }
+      const sid = getStudentId(s);
+      photoMap[sid] = safePhoto(s.photo_url || s.photo || s.student_photo || "");
+      attendanceMap[sid] = { name: s.student_name || s.name || "—", roll: s.rollno || "-", sid, photo: photoMap[sid], s };
+      for(let d=1; d<=daysInMonth; d++){
+        attendanceMap[sid][`${year}-${mon}-${String(d).padStart(2,"0")}`] = "-";
+      }
     });
-
+    // Fetch attendance per day in parallel (with small concurrency)
+    const fetches = [];
     for(let d=1; d<=daysInMonth; d++){
-        const dateStr = `${year}-${mon}-${String(d).padStart(2,"0")}`;
-        try{
-            const ar = await fetch(
-                `${ATTENDANCE_API}/attendance/list?session=${session}&class_name=${encodeURIComponent(cls)}&date=${dateStr}`
-            );
-            const ad = await ar.json();
-            if(ad.success){
-                ad.attendance.forEach(a=>{
-                    if(attendanceMap[a.student_id]){
-                        attendanceMap[a.student_id][dateStr] = a.status;
-                    }
-                });
+      const dateStr = `${year}-${mon}-${String(d).padStart(2,"0")}`;
+      fetches.push(
+        fetch(`${ATTENDANCE_API}/attendance/list?session=${session}&class_name=${encodeURIComponent(cls)}&date=${dateStr}`)
+          .then(r=>r.json()).then(ad=>{
+            if(ad.success && Array.isArray(ad.attendance)){
+              ad.attendance.forEach(a=>{
+                const key = String(a.student_id);
+                if(attendanceMap[key]) attendanceMap[key][dateStr] = a.status;
+                else {
+                  // try to match by string id variations
+                  const found = Object.keys(attendanceMap).find(k=> String(k)===key);
+                  if(found) attendanceMap[found][dateStr]=a.status;
+                }
+              });
             }
-        }catch(e){}
+          }).catch(()=>{})
+      );
+    }
+    await Promise.all(fetches);
+
+    // === FILTER DAYS WHERE ATTENDANCE WAS MARKED FOR AT LEAST ONE STUDENT ===
+    const effectiveDays = [];
+    for(let d=1; d<=daysInMonth; d++){
+      const dateStr = `${year}-${mon}-${String(d).padStart(2,"0")}`;
+      const hasData = Object.values(attendanceMap).some(info => info[dateStr] !== "-");
+      if(hasData) effectiveDays.push(d);
+    }
+    const activeDaysCount = effectiveDays.length || 0;
+
+    // Compute stats based on effective days only
+    let totalP=0, totalCount=0;
+    const rows = Object.values(attendanceMap);
+    rows.forEach(info=>{
+      let p=0; for(const d of effectiveDays){ const st=info[`${year}-${mon}-${String(d).padStart(2,"0")}`]; if(st==="present") p++; }
+      totalP+=p;
+    });
+    totalCount = rows.length * activeDaysCount;
+    const avg = totalCount? Math.round((totalP/totalCount)*100) : 0;
+
+    // If no effective days, show empty state
+    if(activeDaysCount===0){
+      document.getElementById("tableContainer").innerHTML = `<div class="empty"><i class="fa-solid fa-calendar-xmark"></i><div style="font-weight:700; color:#0f172a">No attendance marked for ${formatMonthLabel(month)}</div><div style="font-size:12px; margin-top:4px">No day has attendance data for <b>${cls}</b>. Days with no marks are hidden automatically.</div></div>`;
+      document.getElementById("statStudents").textContent = rows.length;
+      document.getElementById("statClassName").textContent = cls;
+      document.getElementById("statDays").textContent = `0 / ${daysInMonth}`;
+      document.getElementById("statAvg").textContent = "—";
+      document.getElementById("statReady").textContent = "No days";
+      overviewBadge.textContent = `${rows.length} students • no marked days`;
+      document.getElementById("classMeta").style.display="block";
+      document.getElementById("classMeta").innerHTML = `<b>${cls}</b> • ${formatMonthLabel(month)} • Session ${session} • <span style="color:#ef4444">No attended days recorded yet</span>`;
+      toast(`No marked days for ${cls}`, false);
+      tableTitle.textContent = `${cls} • ${formatMonthLabel(month)} • ${session} • 0 marked days`;
+      return;
     }
 
-    let html = `<table><tr><th>Roll</th><th>Name</th>`;
-    for(let d=1; d<=daysInMonth; d++) html += `<th>${d}</th>`;
-    html += `<th>P</th><th>A</th><th>L</th></tr>`;
+    // Render modern table with photos (enlarged)
+    let html = `<div class="table-scroll" id="tableScroll"><table><thead><tr><th style="min-width:54px">#</th><th style="min-width:96px">Photo</th><th style="min-width:190px">Student</th>`;
+    for(const d of effectiveDays) html += `<th>${d}</th>`;
+    html += `<th style="background:#0f172a !important">P</th><th style="background:#0f172a !important">A</th><th style="background:#0f172a !important">L</th><th style="background:linear-gradient(135deg,#4f46e5,#06b6d4) !important; color:#fff">%</th></tr></thead><tbody>`;
 
-    Object.values(attendanceMap).forEach(info=>{
-        let p=0,a=0,l=0;
-        html += `<tr><td>${info.roll}</td><td>${info.name}</td>`;
-        for(let d=1; d<=daysInMonth; d++){
-            const st = info[`${year}-${mon}-${String(d).padStart(2,"0")}`];
-
-let display = "-";
-let cellStyle = "";
-if(st === "present"){
-    display = "P";
-    p++;
-}
-else if(st === "absent"){
-    display = "A";
-    cellStyle = 'style="background:#ef4444;color:#ffffff;font-weight:700"';
-    a++;
-}
-else if(st === "leave"){
-    display = "L";
-    cellStyle = 'style="background:#facc15;color:#111827;font-weight:700"';
-    l++;
-}
-
-html += `<td ${cellStyle}>${display}</td>`;
-
-        }
-        html += `<td>${p}</td><td>${a}</td><td>${l}</td></tr>`;
+    rows.forEach((info, idx)=>{
+      let p=0,a=0,l=0;
+      const cells=[];
+      for(const d of effectiveDays){
+        const st = info[`${year}-${mon}-${String(d).padStart(2,"0")}`];
+        let badge="-", clsB="badge--";
+        if(st==="present"){badge="P"; clsB="badge-P"; p++;}
+        else if(st==="absent"){badge="A"; clsB="badge-A"; a++;}
+        else if(st==="leave"){badge="L"; clsB="badge-L"; l++;}
+        cells.push(`<td><span class="badge ${clsB}">${badge}</span></td>`);
+      }
+      const pct = activeDaysCount? Math.round((p/activeDaysCount)*100) : 0;
+      const pctColor = pct>=75? "#065f46" : pct>=50? "#854d0e" : "#991b1b";
+      const pctBg = pct>=75? "#dcfce7" : pct>=50? "#fef9c3" : "#fee2e2";
+      html += `<tr>
+        <td style="font-weight:700; color:#334155">${idx+1}</td>
+        <td><img src="${info.photo}" onerror="this.onerror=null;this.src='${FALLBACK_PHOTO}'" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:2px solid #e2e8f0; box-shadow:0 2px 8px rgba(15,23,42,.08)"></td>
+        <td style="text-align:left"><div class="stu"><div><b>${info.name}</b><small>Roll: ${info.roll}</small></div></div></td>
+        ${cells.join("")}
+        <td class="sum-P">${p}</td><td class="sum-A">${a}</td><td class="sum-L">${l}</td>
+        <td><span style="background:${pctBg}; color:${pctColor}; padding:4px 8px; border-radius:999px; font-weight:800; font-size:11px; border:1px solid rgba(0,0,0,.06)">${pct}%</span></td>
+      </tr>`;
     });
-
-    html += `</table>`;
+    html += `</tbody></table></div>`;
     document.getElementById("tableContainer").innerHTML = html;
+    // stats
+    document.getElementById("statStudents").textContent = rows.length;
+    document.getElementById("statClassName").textContent = cls;
+    document.getElementById("statDays").textContent = `${activeDaysCount} / ${daysInMonth}`;
+    document.getElementById("statAvg").textContent = avg + "%";
+    document.getElementById("statReady").textContent = "Ready";
+    overviewBadge.textContent = `${rows.length} students • ${activeDaysCount} marked days • ${avg}% avg`;
+    const meta = document.getElementById("classMeta");
+    meta.style.display="block";
+    meta.innerHTML = `<b>${cls}</b> • ${formatMonthLabel(month)} • Session ${session} • <span style="color:#6366f1">Tap Export PDF for branded single-class pdf</span> • Use <b>All Classes PDF</b> for combined futuristic register.`;
+    toast(`Loaded ${rows.length} students for ${cls}`);
+  }catch(e){
+    console.error(e); document.getElementById("tableContainer").innerHTML = `<div class="empty" style="color:#ef4444"><i class="fa-solid fa-triangle-exclamation"></i><div>Failed to load attendance</div><div style="font-size:11px">${e.message||""}</div></div>`; overviewBadge.textContent="Error";
+  }
 }
 
 /* ================= EXPORT CSV ================= */
 function exportCSV(){
-    const table = document.querySelector("#tableContainer table");
-    if(!table) return alert("No data");
-
-    let csv = [];
-    table.querySelectorAll("tr").forEach(tr=>{
-        csv.push([...tr.children].map(td=>td.innerText).join(","));
-    });
-
-    const blob = new Blob([csv.join("\n")],{type:"text/csv"});
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `attendance_${monthSelect.value}.csv`;
-    a.click();
-    URL.revokeObjectURL(a.href);
+  const table = document.querySelector("#tableContainer table");
+  if(!table) return toast("No data to export", false);
+  let csv = [];
+  table.querySelectorAll("tr").forEach(tr=>{
+    csv.push([...tr.children].map(td=> `"${td.innerText.replace(/"/g,'""')}"`).join(","));
+  });
+  const blob = new Blob([csv.join("\n")],{type:"text/csv"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `attendance_${classSelect.value||"class"}_${monthSelect.value}.csv`;
+  a.click(); URL.revokeObjectURL(a.href);
+  toast("CSV downloaded");
 }
 
+/* ================= SINGLE CLASS EXPORT PDF (FUTURISTIC) ================= */
 async function exportPDF(){
-    const table = document.querySelector("#tableContainer table");
-    if(!table) return alert("No data");
+  const table = document.querySelector("#tableContainer table");
+  if(!table) return toast("Load attendance first", false);
+  const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+  if(!jsPDFCtor || typeof window.html2canvas === "undefined"){ return toast("PDF library not loaded. Refresh.", false); }
+  const btn = document.querySelector('button[onclick="exportPDF()"]');
+  const oldLabel = btn ? btn.innerHTML : "";
+  if(btn) btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Generating…`;
 
-    const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
-    if(!jsPDFCtor || typeof window.html2canvas === "undefined"){
-        return alert("PDF library is not loaded. Please refresh and try again.");
+  // Build futuristic host for single class
+  const host = document.createElement("div");
+  host.style.position="fixed"; host.style.left="-99999px"; host.style.top="0";
+  host.style.background="#fff"; host.style.padding="0"; host.style.width="2200px";
+  host.style.fontFamily="Poppins, sans-serif";
+  host.innerHTML = await buildSingleClassPDFHostHTML();
+  document.body.appendChild(host);
+  try{
+    const canvas = await window.html2canvas(host, {scale:2, useCORS:true, allowTaint:true, backgroundColor:"#ffffff"});
+    const imgData = canvas.toDataURL("image/jpeg", 0.95);
+    const pdf = new jsPDFCtor("l", "mm", "a4");
+    const pageW=297, pageH=210, margin=6, maxW=pageW-margin*2, maxH=pageH-margin*2;
+    let imgW=maxW, imgH=(canvas.height*imgW)/canvas.width;
+    if(imgH <= maxH){
+      pdf.addImage(imgData,"JPEG",(pageW-imgW)/2,(pageH-imgH)/2,imgW,imgH);
+    } else {
+      const pageCanvas=document.createElement("canvas"); const ctx=pageCanvas.getContext("2d");
+      const sliceHeightPx = Math.floor(canvas.width * (maxH / maxW));
+      pageCanvas.width=canvas.width;
+      let yPx=0, page=0;
+      while(yPx < canvas.height){
+        const cur = Math.min(sliceHeightPx, canvas.height - yPx);
+        pageCanvas.height=cur; ctx.clearRect(0,0,pageCanvas.width,pageCanvas.height);
+        ctx.drawImage(canvas,0,yPx,canvas.width,cur,0,0,canvas.width,cur);
+        const sliceData=pageCanvas.toDataURL("image/jpeg",0.95);
+        const sliceH=(cur*maxW)/canvas.width;
+        if(page>0) pdf.addPage();
+        pdf.addImage(sliceData,"JPEG",margin,margin,maxW,sliceH);
+        yPx+=cur; page++;
+      }
     }
+    pdf.save(`attendance_${classSelect.value}_${monthSelect.value}.pdf`);
+    toast("Futuristic PDF downloaded");
+  }catch(err){ console.error(err); toast("Unable to generate PDF", false);}
+  finally{ if(btn) btn.innerHTML = oldLabel; if(host.parentNode) host.parentNode.removeChild(host); }
+}
 
-    const host = document.createElement("div");
-    host.style.position = "fixed";
-    host.style.left = "-99999px";
-    host.style.top = "0";
-    host.style.background = "#fff";
-    host.style.padding = "10px";
-    host.style.width = "2200px";
-    host.style.fontFamily = "Poppins, sans-serif";
-    host.style.fontSize = "11px";
+async function buildSingleClassPDFHostHTML(){
+  const session = sessionSelect.value, cls = classSelect.value, month = monthSelect.value;
+  const [y,m]=month.split("-"); const label=formatMonthLabel(month);
+  // Clone table (already filtered to only marked days, with enlarged photos)
+  const table = document.querySelector("#tableContainer table");
+  let tableHTML = table ? table.outerHTML : "<p>No data</p>";
+  // Enlarge photos in PDF clone: replace 28px/44px handling and ensure 44px rounded rect
+  tableHTML = tableHTML.replace(/width:\s*28px;[^"]*height:\s*28px;[^"]*border-radius:\s*50%/g, 'width:44px;height:44px;border-radius:12px')
+                       .replace(/width:\s*44px;[^"]*height:\s*44px;/g, 'width:44px;height:44px;');
+  const totalStudents = document.getElementById("statStudents").textContent || "—";
+  const avg = document.getElementById("statAvg").textContent || "—";
+  const daysLabel = document.getElementById("statDays").textContent || `${new Date(y,m,0).getDate()}`;
+  const days = new Date(y,m,0).getDate();
+  const markedLabel = daysLabel;
+  const genDate = new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
+  return `
+  <div style="padding:18px 18px 10px; width:2200px; background:#fff">
+    <div style="display:flex; align-items:center; justify-content:space-between; background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 60%,#4338ca 100%); color:#fff; padding:18px 22px; border-radius:16px; position:relative; overflow:hidden">
+      <div style="display:flex; align-items:center; gap:16px; position:relative; z-index:1">
+        <div style="width:64px;height:64px;background:#fff;border-radius:14px;display:grid;place-items:center;overflow:hidden"><img src="${LOGO_SRC}" onerror="this.onerror=null;this.src='${LOGO_FALLBACK}'" style="width:58px;height:58px;object-fit:contain"></div>
+        <div>
+          <div style="font-family:Space Grotesk; font-size:22px; font-weight:800; letter-spacing:.6px">${SCHOOL_NAME.toUpperCase()}</div>
+          <div style="font-size:11px; opacity:.9; letter-spacing:.6px">${SCHOOL_TAGLINE}</div>
+          <div style="font-size:10px; opacity:.75; margin-top:2px">Futuristic Attendance Register • Monthly Report • Class-wise Analytics</div>
+        </div>
+      </div>
+      <div style="text-align:right; position:relative; z-index:1">
+        <div style="display:inline-block; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.2); padding:10px 14px; border-radius:12px; backdrop-filter:blur(8px)">
+          <div style="font-size:10px; opacity:.8; text-transform:uppercase; letter-spacing:.8px">Class • Month • Session</div>
+          <div style="font-size:16px; font-weight:800">${cls} • ${label}</div>
+          <div style="font-size:11px; opacity:.9">${session} • ${markedLabel} Marked Days • ${totalStudents} Students • Avg ${avg}</div>
+        </div>
+      </div>
+      <div style="position:absolute; right:-30px; top:-30px; width:220px; height:220px; background:radial-gradient(circle at center, rgba(99,102,241,.26), transparent 70%);"></div>
+    </div>
 
-    const title = document.createElement("h3");
-    title.textContent = `Attendance Report - ${classSelect.value} - ${monthSelect.value}`;
-    title.style.margin = "0 0 10px 0";
-    title.style.fontFamily = "Poppins, sans-serif";
-    title.style.fontSize = "14px";
-    host.appendChild(title);
-    const tableClone = table.cloneNode(true);
-    tableClone.style.fontSize = "10px";
-    tableClone.querySelectorAll("th,td").forEach(cell=>{
-        cell.style.padding = "4px";
-        cell.style.fontSize = "10px";
-        cell.style.whiteSpace = "nowrap";
-    });
-    host.appendChild(tableClone);
-    document.body.appendChild(host);
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:14px 0">
+      <div style="padding:10px 12px; border-radius:12px; border:1px solid #e2e8f0; background:linear-gradient(180deg,#fff,#f8fafc)"><div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.6px">Total Students</div><div style="font-size:18px; font-weight:800; color:#0f172a">${totalStudents}</div><div style="font-size:11px; color:#94a3b8">Enrolled in ${cls}</div></div>
+      <div style="padding:10px 12px; border-radius:12px; border:1px solid #e2e8f0; background:linear-gradient(180deg,#fff,#f8fafc)"><div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.6px">Working Days (Marked)</div><div style="font-size:18px; font-weight:800; color:#0f172a">${markedLabel}</div><div style="font-size:11px; color:#94a3b8">${label} • Total ${days} days in month</div></div>
+      <div style="padding:10px 12px; border-radius:12px; border:1px solid #e2e8f0; background:linear-gradient(180deg,#fff,#f8fafc)"><div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.6px">Avg Attendance</div><div style="font-size:18px; font-weight:800; color:#0f172a">${avg}</div><div style="font-size:11px; color:#94a3b8">Class average present %</div></div>
+      <div style="padding:10px 12px; border-radius:12px; border:1px solid #e2e8f0; background:linear-gradient(180deg,#fff,#f8fafc)"><div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.6px">Generated</div><div style="font-size:13px; font-weight:700; color:#0f172a">${genDate}</div><div style="font-size:11px; color:#94a3b8">School ERP • Futuristic PDF</div></div>
+    </div>
 
-    const btn = document.querySelector('button[onclick="exportPDF()"]');
-    const oldLabel = btn ? btn.textContent : "";
-    if(btn) btn.textContent = "Generating PDF...";
+    <div style="border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; background:#fff">
+      <div style="padding:8px 12px; background:#f8fafc; border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; font-size:11px; color:#475569">
+        <span><b style="color:#0f172a">Attendance Matrix</b> — P Present • A Absent • L Leave • - Not marked — Photos integrated</span>
+        <span style="background:#0f172a; color:#fff; padding:4px 8px; border-radius:999px; font-weight:700">P.S. Public School • Official Record</span>
+      </div>
+      <div style="padding:6px; overflow:hidden">
+        <style>
+          .pdf-table{width:100%; border-collapse:separate; border-spacing:0; font-size:10px}
+          .pdf-table th{background:linear-gradient(180deg,#0f172a,#1e293b); color:#e2e8f0; padding:6px 4px; font-size:9px; text-transform:uppercase; letter-spacing:.4px; border-bottom:1px solid #0f172a; white-space:nowrap}
+          .pdf-table td{padding:5px 4px; border-bottom:1px solid #f1f5f9; text-align:center; white-space:nowrap}
+          .pdf-table td:nth-child(3){text-align:left}
+        </style>
+        ${tableHTML.replace('<table','<table class="pdf-table"')}
+      </div>
+    </div>
 
-    try{
-        const canvas = await window.html2canvas(host, {
-            scale: 2,
-            useCORS: true,
-            allowTaint: true,
-            backgroundColor: "#ffffff"
-        });
+    <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:flex-end; font-size:10px; color:#64748b">
+      <div>
+        <div style="height:1px; width:220px; background:#cbd5e1; margin-bottom:6px"></div>
+        <div style="font-weight:700; color:#0f172a">Class Teacher Signature</div>
+        <div>Verified & digitally generated by School ERP</div>
+      </div>
+      <div style="text-align:center">
+        <div style="height:1px; width:220px; background:#cbd5e1; margin:0 auto 6px"></div>
+        <div style="font-weight:700; color:#0f172a">Principal / Authorized Signatory</div>
+        <div>${SCHOOL_NAME} • ${genDate}</div>
+      </div>
+      <div style="text-align:right; font-size:9px; opacity:.8">
+        <div>Page 1 • Futuristic Register • ${cls} • ${label}</div>
+        <div>Powered by <b style="color:#4f46e5">School ERP</b> — Secure • Accurate • Modern</div>
+      </div>
+    </div>
+  </div>`;
+}
 
-        const imgData = canvas.toDataURL("image/jpeg", 0.95);
-        const pdf = new jsPDFCtor("l", "mm", "a4");
+/* ================= DOWNLOAD ALL CLASSES PDF (FUTURISTIC CLASS-WISE) ================= */
+async function downloadAllClassesPDF(){
+  const session = sessionSelect.value;
+  const month = monthSelect.value;
+  if(!session || !month){ toast("Select session and month first", false); return; }
+  const [year, mon] = month.split("-");
+  const daysInMonth = new Date(year, mon, 0).getDate();
+  const monthLabel = formatMonthLabel(month);
+  const btn = document.getElementById("downloadAllBtn");
+  const oldHTML = btn.innerHTML;
+  btn.disabled=true; btn.innerHTML=`<i class="fa-solid fa-spinner fa-spin"></i> Building…`;
+  const overlay = document.getElementById("progressOverlay");
+  const bar = document.getElementById("progressBar");
+  const pctEl = document.getElementById("progressPercent");
+  const txt = document.getElementById("progressText");
+  const sub = document.getElementById("progressSub");
+  const log = document.getElementById("progressLog");
+  overlay.classList.add("show");
+  log.style.display="none"; log.innerHTML="";
+  function setProgress(p, t, s){
+    bar.style.width = p+"%"; pctEl.textContent = Math.round(p)+"%";
+    if(t) txt.textContent=t; if(s) sub.textContent=s;
+  }
+  function addLog(m){
+    log.style.display="block";
+    log.innerHTML += `<div>• ${m}</div>`;
+    log.scrollTop = log.scrollHeight;
+  }
+  const jsPDFCtor = window.jspdf && window.jspdf.jsPDF;
+  if(!jsPDFCtor){ overlay.classList.remove("show"); btn.disabled=false; btn.innerHTML=oldHTML; return toast("PDF lib not ready", false); }
 
-        const pageW = 297;
-        const pageH = 210;
-        const margin = 6;
-        const maxW = pageW - margin * 2;
-        const maxH = pageH - margin * 2;
+  try{
+    setProgress(6, "Fetching students…", "Building class list");
+    const sr = await fetch(`${STUDENT_API}/students?session=${session}`);
+    const raw = await sr.json();
+    const allStudents = Array.isArray(raw) ? raw : raw.students || [];
+    const classes = [...new Set(allStudents.map(s=> (s.class_name||"").trim()).filter(Boolean))].sort((a,b)=> a.localeCompare(b,{numeric:true}));
+    if(!classes.length){ throw new Error("No classes found for session"); }
+    addLog(`Found ${classes.length} classes: ${classes.join(", ")}`);
+    addLog(`Each class will download as separate PDF (only marked days, enlarged photos)`);
+    setProgress(14, `Found ${classes.length} classes`, "Preparing separate PDFs per class…");
+    const genDate = new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"long",year:"numeric"});
+    let savedCount = 0;
+    let skippedCount = 0;
+    function safeFileName(s){ return String(s).replace(/[^a-zA-Z0-9._-]/g,"_"); }
 
-        let imgW = maxW;
-        let imgH = (canvas.height * imgW) / canvas.width;
-        if(imgH <= maxH){
-            const x = (pageW - imgW) / 2;
-            const y = (pageH - imgH) / 2;
-            pdf.addImage(imgData, "JPEG", x, y, imgW, imgH);
-        }else{
-            // Multi-page split for tall reports
-            const pageCanvas = document.createElement("canvas");
-            const ctx = pageCanvas.getContext("2d");
-            const sliceHeightPx = Math.floor(canvas.width * (maxH / maxW));
-            pageCanvas.width = canvas.width;
+    for(let ci=0; ci<classes.length; ci++){
+      const cls = classes[ci];
+      const classProgressBase = 14 + (ci/classes.length)*84;
+      setProgress(classProgressBase, `Processing ${cls} (${ci+1}/${classes.length})`, `Fetching ${daysInMonth} days attendance…`);
+      addLog(`Class ${cls}: loading students & attendance…`);
 
-            let yPx = 0;
-            let page = 0;
-            while(yPx < canvas.height){
-                const currentSlice = Math.min(sliceHeightPx, canvas.height - yPx);
-                pageCanvas.height = currentSlice;
-                ctx.clearRect(0,0,pageCanvas.width,pageCanvas.height);
-                ctx.drawImage(canvas, 0, yPx, canvas.width, currentSlice, 0, 0, canvas.width, currentSlice);
+      const classStudents = allStudents.filter(s=> (s.class_name||"").trim()===cls).sort((a,b)=> (parseInt(a.rollno)||0)-(parseInt(b.rollno)||0));
+      if(!classStudents.length){ addLog(`${cls}: no students, skipped`); continue; }
 
-                const sliceData = pageCanvas.toDataURL("image/jpeg", 0.95);
-                const sliceH = (currentSlice * maxW) / canvas.width;
-                if(page > 0) pdf.addPage();
-                pdf.addImage(sliceData, "JPEG", margin, margin, maxW, sliceH);
-                yPx += currentSlice;
-                page += 1;
+      // Build attendanceMap for this class
+      let attendanceMap = {};
+      classStudents.forEach(s=>{
+        const sid = getStudentId(s);
+        attendanceMap[sid] = {
+          name: s.student_name || s.name || "—",
+          roll: s.rollno || "-",
+          adm: s.admission_no || "",
+          photo: safePhoto(s.photo_url || s.photo || s.student_photo || ""),
+          sid, raw:s
+        };
+        for(let d=1; d<=daysInMonth; d++) attendanceMap[sid][`${year}-${mon}-${String(d).padStart(2,"0")}`] = "-";
+      });
+      // parallel fetch days
+      await Promise.all(Array.from({length:daysInMonth}, (_,i)=>{
+        const d=i+1; const dateStr=`${year}-${mon}-${String(d).padStart(2,"0")}`;
+        return fetch(`${ATTENDANCE_API}/attendance/list?session=${session}&class_name=${encodeURIComponent(cls)}&date=${dateStr}`)
+          .then(r=>r.json()).then(ad=>{
+            if(ad.success && Array.isArray(ad.attendance)){
+              ad.attendance.forEach(a=>{
+                const k = String(a.student_id);
+                if(attendanceMap[k]) attendanceMap[k][dateStr]=a.status;
+              });
             }
-        }
+          }).catch(()=>{});
+      }));
 
-        pdf.save(`attendance_${classSelect.value}_${monthSelect.value}.pdf`);
-    }catch(err){
-        console.error(err);
-        alert("Unable to generate PDF.");
-    }finally{
-        if(btn) btn.textContent = oldLabel || "Export PDF";
-        if(host && host.parentNode) host.parentNode.removeChild(host);
+      // Filter effective days: only days where at least one student has non-"-"
+      let effectiveDays = [];
+      for(let d=1; d<=daysInMonth; d++){
+        const dateStr = `${year}-${mon}-${String(d).padStart(2,"0")}`;
+        const hasData = Object.values(attendanceMap).some(info => info[dateStr] !== "-");
+        if(hasData) effectiveDays.push(d);
+      }
+      if(effectiveDays.length===0){
+        // PP1, PP2, PP3 often have no attendance marked for this month — still generate PDF with all days as "-"
+        effectiveDays = Array.from({length: daysInMonth}, (_,i)=> i+1);
+        addLog(`${cls}: no marked days — generating PDF with all ${daysInMonth} days as unmarked (—) so class is not skipped (fixes PP1/PP2/PP3 left issue)`);
+      } else {
+        addLog(`${cls}: ${effectiveDays.length}/${daysInMonth} marked days → ${effectiveDays.join(", ")}`);
+      }
+      // Compute per class stats based on effective days
+      const rows = Object.values(attendanceMap);
+      let sumP=0, sumA=0, sumL=0, totalPresent=0;
+      rows.forEach(r=>{
+        let p=0,a=0,l=0; for(const d of effectiveDays){ const st=r[`${year}-${mon}-${String(d).padStart(2,"0")}`]; if(st==="present") p++; else if(st==="absent") a++; else if(st==="leave") l++; }
+        r._p=p; r._a=a; r._l=l; r._pct = effectiveDays.length? Math.round((p/effectiveDays.length)*100) : 0;
+        sumP+=p; sumA+=a; sumL+=l; totalPresent+=p;
+      });
+      const avgPct = rows.length && effectiveDays.length? Math.round((totalPresent/(rows.length*effectiveDays.length))*100) : 0;
+
+      // Build HTML host for this class
+      const host = document.createElement("div");
+      host.style.position="fixed"; host.style.left="-99999px"; host.style.top="0";
+      host.style.background="#fff"; host.style.width="2960px"; host.style.padding="0";
+      host.style.fontFamily="Poppins, sans-serif";
+
+      // Table header with enlarged photo column
+      let thead = `<tr><th style="min-width:42px">#</th><th style="min-width:96px">Photo</th><th style="min-width:170px">Student</th>`;
+      for(const d of effectiveDays) thead+=`<th>${d}</th>`;
+      thead+=`<th>P</th><th>A</th><th>L</th><th>%</th></tr>`;
+
+      let tbody="";
+      rows.forEach((r,idx)=>{
+        const photo = r.photo;
+        tbody+=`<tr>
+          <td style="font-weight:700; color:#334155; padding:10px 4px">${idx+1}</td>
+          <td style="padding:6px"><img src="${photo}" onerror="this.onerror=null;this.src='${FALLBACK_PHOTO}'" style="width:44px;height:44px;border-radius:12px;object-fit:cover;border:2px solid #e2e8f0; box-shadow:0 2px 8px rgba(15,23,42,.12)"></td>
+          <td style="text-align:left; padding:8px"><div style="line-height:1.15"><b style="font-size:12px; color:#0f172a">${r.name}</b><div style="font-size:10px; color:#64748b">Roll ${r.roll}${r.adm? ` • Adm ${r.adm}`:""}</div></div></td>`;
+        for(const d of effectiveDays){
+          const st=r[`${year}-${mon}-${String(d).padStart(2,"0")}`];
+          let bg="#f1f5f9", col="#94a3b8", ch="-", border="#e2e8f0";
+          if(st==="present"){bg="#dcfce7"; col="#166534"; ch="P"; border="#bbf7d0";}
+          else if(st==="absent"){bg="#fee2e2"; col="#991b1b"; ch="A"; border="#fecaca";}
+          else if(st==="leave"){bg="#fef9c3"; col="#854d0e"; ch="L"; border="#fde68a";}
+          tbody+=`<td style="padding:8px 4px"><span style="display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:20px; padding:0 6px; border-radius:999px; font-size:11px; font-weight:800; background:${bg}; color:${col}; border:1px solid ${border}">${ch}</span></td>`;
+        }
+        const pctCol = r._pct>=75? "#065f46" : r._pct>=50? "#854d0e" : "#991b1b";
+        const pctBg = r._pct>=75? "#dcfce7" : r._pct>=50? "#fef9c3" : "#fee2e2";
+        tbody+=`<td style="background:#ecfdf5; color:#065f46; font-weight:800">${r._p}</td>
+               <td style="background:#fef2f2; color:#991b1b; font-weight:800">${r._a}</td>
+               <td style="background:#fefce8; color:#854d0e; font-weight:800">${r._l}</td>
+               <td><span style="background:${pctBg}; color:${pctCol}; padding:3px 7px; border-radius:999px; font-weight:800; font-size:10px; border:1px solid rgba(0,0,0,.06)">${r._pct}%</span></td>
+               </tr>`;
+      });
+
+      host.innerHTML = `
+      <div style="padding:20px 22px 12px; width:2960px; background:#fff">
+        <div style="display:flex; align-items:center; justify-content:space-between; background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 55%,#4338ca 100%); color:#fff; padding:20px 24px; border-radius:18px; position:relative; overflow:hidden; border:1px solid rgba(255,255,255,.12)">
+          <div style="display:flex; gap:18px; align-items:center; position:relative; z-index:1">
+            <div style="width:72px;height:72px;background:#fff;border-radius:16px;display:grid;place-items:center; overflow:hidden; box-shadow:0 10px 24px rgba(0,0,0,.2)"><img src="${LOGO_SRC}" onerror="this.onerror=null;this.src='${LOGO_FALLBACK}'" style="width:64px;height:64px;object-fit:contain" crossorigin="anonymous"></div>
+            <div>
+              <div style="font-family:Space Grotesk; font-size:24px; font-weight:800; letter-spacing:.8px">${SCHOOL_NAME.toUpperCase()}</div>
+              <div style="font-size:12px; opacity:.92; letter-spacing:.5px">${SCHOOL_TAGLINE}</div>
+              <div style="font-size:11px; opacity:.75; margin-top:3px">Futuristic Attendance Register • Class-wise Official Record • Session ${session}</div>
+            </div>
+          </div>
+          <div style="text-align:right; position:relative; z-index:1">
+            <div style="display:inline-block; background:rgba(255,255,255,.14); border:1px solid rgba(255,255,255,.22); padding:12px 16px; border-radius:14px; backdrop-filter:blur(10px)">
+              <div style="font-size:10px; opacity:.85; text-transform:uppercase; letter-spacing:1px">Class Register</div>
+              <div style="font-size:22px; font-weight:800; margin-top:2px">${cls}</div>
+              <div style="font-size:12px; opacity:.92; margin-top:4px">${monthLabel} • ${effectiveDays.length} Marked Days (of ${daysInMonth}) • ${session}</div>
+              <div style="margin-top:6px; display:flex; gap:6px; justify-content:flex-end"><span style="background:#fff; color:#0f172a; padding:4px 8px; border-radius:999px; font-size:11px; font-weight:800">${rows.length} Students</span><span style="background:linear-gradient(135deg,#22d3ee,#6366f1); color:#fff; padding:4px 8px; border-radius:999px; font-size:11px; font-weight:800">Avg ${avgPct}%</span></div>
+            </div>
+          </div>
+          <div style="position:absolute; right:-40px; top:-40px; width:260px; height:260px; background:radial-gradient(circle at center, rgba(99,102,241,.28), transparent 70%)"></div>
+          <div style="position:absolute; left:40%; bottom:-30px; width:340px; height:120px; background:radial-gradient(ellipse at center, rgba(6,182,214,.22), transparent 70%)"></div>
+        </div>
+
+        <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:16px 0 14px">
+          <div style="padding:12px 14px; border-radius:14px; border:1px solid #e2e8f0; background:linear-gradient(180deg,#fff,#f8fafc)"><div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.7px">Total Strength</div><div style="font-size:20px; font-weight:800; color:#0f172a">${rows.length} Students</div><div style="font-size:11px; color:#94a3b8">Class ${cls} • Roll 1 – ${rows.length}</div></div>
+          <div style="padding:12px 14px; border-radius:14px; border:1px solid #e2e8f0; background:linear-gradient(180deg,#fff,#f8fafc)"><div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.7px">Marked Days</div><div style="font-size:20px; font-weight:800; color:#0f172a">${effectiveDays.length} Days</div><div style="font-size:11px; color:#94a3b8">${monthLabel} • Total ${daysInMonth} in month</div></div>
+          <div style="padding:12px 14px; border-radius:14px; border:1px solid #e2e8f0; background:linear-gradient(180deg,#fff,#f8fafc)"><div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.7px">Avg. Attendance</div><div style="font-size:20px; font-weight:800; color:${avgPct>=75?'#065f46':avgPct>=50?'#854d0e':'#991b1b'}">${avgPct}% Present</div><div style="font-size:11px; color:#94a3b8">Total P:${sumP} • A:${sumA} • L:${sumL}</div></div>
+          <div style="padding:12px 14px; border-radius:14px; border:1px solid #e2e8f0; background:linear-gradient(180deg,#fff,#f8fafc)"><div style="font-size:10px; color:#64748b; text-transform:uppercase; letter-spacing:.7px">Generated On</div><div style="font-size:14px; font-weight:800; color:#0f172a">${genDate}</div><div style="font-size:11px; color:#94a3b8">Class ${ci+1} of ${classes.length} • Futuristic PDF</div></div>
+        </div>
+
+        <div style="border:1px solid #e2e8f0; border-radius:14px; overflow:hidden; background:#fff">
+          <div style="padding:9px 12px; background:linear-gradient(90deg,#f8fafc,#eef2ff); border-bottom:1px solid #e2e8f0; display:flex; justify-content:space-between; align-items:center; font-size:11px; color:#475569">
+            <span><b style="color:#0f172a; font-size:12px">Attendance Matrix — Only Marked Days Shown</b> — <span style="display:inline-flex; gap:6px; align-items:center"><span style="width:10px;height:10px;border-radius:999px;background:#dcfce7;border:1px solid #bbf7d0;display:inline-block"></span>P Present</span> • <span style="width:10px;height:10px;border-radius:999px;background:#fee2e2;border:1px solid #fecaca;display:inline-block"></span> A Absent • <span style="width:10px;height:10px;border-radius:999px;background:#fef9c3;border:1px solid #fde68a;display:inline-block"></span> L Leave — Large Photos</span>
+            <span style="background:#0f172a; color:#fff; padding:5px 10px; border-radius:999px; font-weight:700; font-size:10px">OFFICIAL • ${SCHOOL_NAME.toUpperCase()}</span>
+          </div>
+          <div style="padding:8px">
+            <style>.pdf-table-all{width:100%; border-collapse:separate; border-spacing:0; font-size:10px} .pdf-table-all th{background:linear-gradient(180deg,#0f172a,#1e293b); color:#e2e8f0; padding:7px 4px; font-size:9px; text-transform:uppercase; letter-spacing:.4px; border-bottom:1px solid #0f172a; white-space:nowrap; position:sticky; top:0} .pdf-table-all td{padding:6px 4px; border-bottom:1px solid #f1f5f9; text-align:center; white-space:nowrap; font-size:10px} .pdf-table-all td:nth-child(3){text-align:left}</style>
+            <table class="pdf-table-all"><thead>${thead}</thead><tbody>${tbody}</tbody></table>
+          </div>
+        </div>
+
+        <div style="margin-top:12px; display:flex; justify-content:space-between; align-items:flex-end; font-size:10px; color:#64748b">
+          <div><div style="height:1px; width:240px; background:#cbd5e1; margin-bottom:6px"></div><div style="font-weight:700; color:#0f172a">Class Teacher Signature</div><div>Verified: ${cls} • ${monthLabel}</div></div>
+          <div style="text-align:center"><div style="height:1px; width:240px; background:#cbd5e1; margin:0 auto 6px"></div><div style="font-weight:700; color:#0f172a">Principal / Authorized Signatory</div><div>${SCHOOL_NAME} • ${genDate}</div></div>
+          <div style="text-align:right; font-size:9px"><div style="background:#f1f5f9; padding:6px 10px; border-radius:10px; border:1px solid #e2e8f0">Page • Class <b>${ci+1}/${classes.length}</b> • Futuristic Register</div><div style="margin-top:4px">Powered by <b style="color:#4f46e5">School ERP</b> — Modern • Secure • Accurate</div></div>
+        </div>
+      </div>`;
+      document.body.appendChild(host);
+
+      setProgress(classProgressBase+2, `Rendering ${cls}…`, "Rasterizing with large photos…");
+      const canvas = await window.html2canvas(host, {scale:1.7, useCORS:true, allowTaint:true, backgroundColor:"#ffffff"});
+      const imgData = canvas.toDataURL("image/jpeg", 0.93);
+      const pdf = new jsPDFCtor("l", "mm", "a4");
+      const pageW=297, pageH=210, margin=6, maxW=pageW-margin*2, maxH=pageH-margin*2;
+      let imgW=maxW, imgH=(canvas.height*imgW)/canvas.width;
+
+      if(imgH <= maxH){
+        pdf.addImage(imgData,"JPEG",(pageW-imgW)/2,(pageH-imgH)/2,imgW,imgH);
+      } else {
+        const pageCanvas=document.createElement("canvas"); const ctx=pageCanvas.getContext("2d");
+        const sliceHpx = Math.floor(canvas.width * (maxH / maxW));
+        pageCanvas.width = canvas.width;
+        let yPx=0;
+        let isFirstSlice=true;
+        while(yPx < canvas.height){
+          const curH = Math.min(sliceHpx, canvas.height - yPx);
+          pageCanvas.height = curH;
+          ctx.clearRect(0,0,pageCanvas.width,pageCanvas.height);
+          ctx.drawImage(canvas, 0, yPx, canvas.width, curH, 0,0, canvas.width, curH);
+          const sliceData = pageCanvas.toDataURL("image/jpeg", 0.93);
+          const sliceHmm = (curH * maxW)/canvas.width;
+          if(!isFirstSlice) pdf.addPage();
+          pdf.addImage(sliceData,"JPEG",margin,margin,maxW,sliceHmm);
+          yPx+=curH; isFirstSlice=false;
+        }
+      }
+      if(host.parentNode) host.parentNode.removeChild(host);
+      const fileName = `Attendance_${safeFileName(cls)}_${month}_${session}.pdf`;
+      pdf.save(fileName);
+      savedCount++;
+      addLog(`✓ Saved ${fileName} (${effectiveDays.length} days, ${rows.length} students)`);
+      setProgress(14 + ((ci+1)/classes.length)*84, `Saved ${cls} (${savedCount}/${classes.length})`, `File: ${fileName}`);
+      await new Promise(r=> setTimeout(r, 420));
     }
+
+    setProgress(100, "Done!", `${savedCount} PDFs saved` + (skippedCount? ` • ${skippedCount} skipped (no marks)`:""));
+    addLog(`All done: ${savedCount} PDFs saved` + (skippedCount? `, ${skippedCount} skipped`:""));
+    toast(`Downloaded ${savedCount} class PDFs separately` + (skippedCount? ` • ${skippedCount} had no marks`:""), true);
+    setTimeout(()=> overlay.classList.remove("show"), 1200);
+  }catch(err){
+    console.error(err);
+    addLog(`Error: ${err.message}`);
+    toast(err.message || "Failed to generate All Classes PDF", false);
+    overlay.classList.remove("show");
+  } finally {
+    btn.disabled=false; btn.innerHTML=oldHTML;
+    if(!document.getElementById("progressLog").innerHTML.includes("Saved")){
+      // keep overlay for 1.2s on error so user sees log
+      setTimeout(()=>{ if(overlay.classList.contains("show") && pctEl.textContent!=="100%") overlay.classList.remove("show"); }, 1600);
+    }
+  }
 }
 </script>
-
 </body>
 </html>
-
-
-
-
-

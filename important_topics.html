@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Class Wise Important Topics</title>
+<style>
+:root{
+  --ink:#162033;
+  --muted:#64748b;
+  --line:#dbe3ef;
+  --card:#ffffff;
+  --soft:#f6f8fc;
+  --blue:#2563eb;
+  --green:#059669;
+  --amber:#d97706;
+  --rose:#e11d48;
+  --shadow:0 24px 70px rgba(20,31,52,.16);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Inter,Poppins,Segoe UI,system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(circle at 8% 10%, rgba(37,99,235,.18), transparent 28%),
+    radial-gradient(circle at 90% 18%, rgba(5,150,105,.15), transparent 26%),
+    linear-gradient(135deg,#f8fafc 0%,#eef3fb 44%,#f8fafc 100%);
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(22,32,51,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22,32,51,.055) 1px, transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom, rgba(0,0,0,.8), transparent 72%);
+}
+.page{
+  position:relative;
+  width:min(1220px, calc(100% - 28px));
+  margin:0 auto;
+  padding:26px 0 42px;
+}
+.hero{
+  min-height:300px;
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:22px;
+  align-items:stretch;
+}
+.hero-main,.control-panel,.panel{
+  border:1px solid rgba(219,227,239,.9);
+  background:rgba(255,255,255,.86);
+  backdrop-filter:blur(18px);
+  border-radius:8px;
+  box-shadow:var(--shadow);
+}
+.hero-main{
+  position:relative;
+  overflow:hidden;
+  padding:34px;
+}
+.hero-main::after{
+  content:"";
+  position:absolute;
+  right:-80px;
+  bottom:-90px;
+  width:300px;
+  height:300px;
+  background:conic-gradient(from 170deg, rgba(37,99,235,.18), rgba(5,150,105,.2), rgba(217,119,6,.16), rgba(37,99,235,.18));
+  border-radius:50%;
+  filter:blur(6px);
+}
+.kicker{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:8px 12px;
+  border:1px solid #cbd5e1;
+  border-radius:999px;
+  color:#1d4ed8;
+  background:#f8fbff;
+  font-size:13px;
+  font-weight:800;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+}
+h1{
+  position:relative;
+  z-index:1;
+  margin:22px 0 12px;
+  max-width:780px;
+  font-size:clamp(34px, 5vw, 64px);
+  line-height:1;
+  letter-spacing:0;
+}
+.hero-main p{
+  position:relative;
+  z-index:1;
+  margin:0;
+  max-width:720px;
+  color:#475569;
+  font-size:18px;
+  line-height:1.65;
+}
+.hero-stats{
+  position:relative;
+  z-index:1;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin-top:28px;
+}
+.stat{
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  padding:14px;
+  background:rgba(248,250,252,.88);
+}
+.stat b{display:block;font-size:26px;color:#0f172a}
+.stat span{display:block;margin-top:3px;color:#64748b;font-size:12px;font-weight:800;text-transform:uppercase}
+.control-panel{
+  padding:22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:14px;
+}
+.field{display:grid;gap:7px}
+label{
+  font-size:12px;
+  font-weight:900;
+  letter-spacing:.05em;
+  text-transform:uppercase;
+  color:#475569;
+}
+select,input{
+  width:100%;
+  height:48px;
+  border:1px solid #cbd5e1;
+  border-radius:8px;
+  padding:0 14px;
+  background:#fff;
+  color:#162033;
+  font-size:15px;
+  outline:none;
+  transition:.2s ease;
+}
+select:focus,input:focus{
+  border-color:#2563eb;
+  box-shadow:0 0 0 4px rgba(37,99,235,.12);
+}
+.quick-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+button{
+  min-height:44px;
+  border:0;
+  border-radius:8px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-weight:900;
+  color:#fff;
+  background:#162033;
+  transition:.2s ease;
+}
+button:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgba(22,32,51,.18)}
+.btn-soft{background:#e8eef8;color:#1e3a8a}
+.btn-green{background:#047857}
+.content{
+  display:grid;
+  grid-template-columns:1fr 340px;
+  gap:18px;
+  margin-top:18px;
+}
+.panel{padding:20px}
+.panel-head{
+  display:flex;
+  justify-content:space-between;
+  gap:14px;
+  align-items:flex-start;
+  margin-bottom:16px;
+}
+.panel h2{margin:0;font-size:23px}
+.panel small{display:block;margin-top:5px;color:var(--muted);line-height:1.5}
+.pill{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:30px;
+  padding:6px 10px;
+  border-radius:999px;
+  background:#e0f2fe;
+  color:#075985;
+  font-size:12px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.topic-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(255px,1fr));
+  gap:14px;
+}
+.topic-card{
+  position:relative;
+  min-height:196px;
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  padding:16px;
+  background:linear-gradient(180deg,#fff 0%,#f9fbff 100%);
+  overflow:hidden;
+  animation:rise .45s ease both;
+}
+.topic-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg,var(--blue),var(--green),var(--amber));
+}
+.topic-card:hover{transform:translateY(-4px);box-shadow:0 18px 38px rgba(15,23,42,.12)}
+.chapter-no{
+  display:inline-grid;
+  place-items:center;
+  width:34px;
+  height:34px;
+  border-radius:8px;
+  background:#162033;
+  color:#fff;
+  font-weight:900;
+}
+.topic-card h3{
+  margin:13px 0 10px;
+  font-size:18px;
+  line-height:1.3;
+}
+.chips{
+  display:flex;
+  flex-wrap:wrap;
+  gap:7px;
+}
+.chip{
+  padding:7px 9px;
+  border-radius:999px;
+  border:1px solid #e2e8f0;
+  background:#fff;
+  color:#475569;
+  font-size:12px;
+  font-weight:700;
+}
+.focus-list{display:grid;gap:12px}
+.focus-item{
+  border:1px solid #e2e8f0;
+  border-radius:8px;
+  padding:13px;
+  background:#fff;
+}
+.focus-title{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  margin-bottom:10px;
+  font-weight:900;
+}
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--rose);
+  box-shadow:0 0 0 5px rgba(225,29,72,.1);
+}
+.focus-item ul{margin:0;padding-left:18px;color:#475569;line-height:1.55}
+.empty{
+  min-height:260px;
+  display:grid;
+  place-items:center;
+  text-align:center;
+  color:#64748b;
+  border:1px dashed #cbd5e1;
+  border-radius:8px;
+  background:#f8fafc;
+  padding:24px;
+}
+.floating{
+  position:fixed;
+  right:18px;
+  bottom:18px;
+  display:none;
+  min-width:0;
+  width:46px;
+  height:46px;
+  border-radius:50%;
+  background:#2563eb;
+  z-index:3;
+}
+@keyframes rise{
+  from{opacity:0;transform:translateY(18px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@media(max-width:980px){
+  .hero,.content{grid-template-columns:1fr}
+  .control-panel{position:relative}
+}
+@media(max-width:640px){
+  .page{width:min(100% - 18px,1220px);padding-top:10px}
+  .hero-main,.control-panel,.panel{padding:16px}
+  .hero-stats{grid-template-columns:1fr}
+  .quick-actions{grid-template-columns:1fr}
+  .panel-head{display:grid}
+  .topic-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <section class="hero">
+    <div class="hero-main">
+      <span class="kicker">Important Topics</span>
+      <h1>Class wise smart revision board</h1>
+      <p>Select class first, then subject. The page automatically shows chapter-wise important topics, exam-focused points, and quick revision chips in a clean modern view.</p>
+      <div class="hero-stats">
+        <div class="stat"><b id="classCount">0</b><span>Classes</span></div>
+        <div class="stat"><b id="subjectCount">0</b><span>Subjects</span></div>
+        <div class="stat"><b id="chapterCount">0</b><span>Chapters</span></div>
+      </div>
+    </div>
+
+    <aside class="control-panel">
+      <div class="field">
+        <label for="classSelect">Firstly Select Class</label>
+        <select id="classSelect"></select>
+      </div>
+      <div class="field">
+        <label for="subjectSelect">Then Select Subject</label>
+        <select id="subjectSelect"></select>
+      </div>
+      <div class="field">
+        <label for="searchInput">Search Topic</label>
+        <input id="searchInput" placeholder="Search chapter or topic">
+      </div>
+      <div class="quick-actions">
+        <button type="button" class="btn-soft" id="clearBtn">Clear Search</button>
+        <button type="button" class="btn-green" id="printBtn">Print</button>
+      </div>
+    </aside>
+  </section>
+
+  <section class="content">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h2 id="resultTitle">Topics</h2>
+          <small id="resultSub">Choose a class and subject to begin.</small>
+        </div>
+        <span class="pill" id="resultBadge">Ready</span>
+      </div>
+      <div id="topicGrid" class="topic-grid"></div>
+    </div>
+
+    <aside class="panel">
+      <div class="panel-head">
+        <div>
+          <h2>Exam Focus</h2>
+          <small>High priority points for revision.</small>
+        </div>
+      </div>
+      <div id="focusList" class="focus-list"></div>
+    </aside>
+  </section>
+</main>
+<button class="floating" id="topBtn" title="Back to top">↑</button>
+
+<script>
+const DATA = {
+  "Class 6": {
+    "Science": {
+      chapters: [
+        ["The Wonderful World of Science", "What is Science, Observation, Curiosity, Experiments, Scientific Method, Science in Daily Life"],
+        ["Diversity in the Living World", "Living & Non-Living Things, Characteristics of Living Things, Plants, Animals, Habitat, Adaptation, Biodiversity"],
+        ["Mindful Eating - A Path to a Healthy Body", "Nutrients, Balanced Diet, Food Sources, Deficiency Diseases, Healthy Eating Habits"],
+        ["Exploring Magnets", "Magnets, Magnetic & Non-Magnetic Materials, Poles of a Magnet, Compass, Uses of Magnets"],
+        ["Measurement of Length and Motion", "Units of Length, Measuring Tools, SI Units, Types of Motion, Distance"],
+        ["Materials Around Us", "Properties of Materials, Hard & Soft, Soluble & Insoluble, Transparent, Opaque, Translucent, States of Matter"],
+        ["Temperature and Its Measurement", "Hot & Cold, Thermometer, Body Temperature, Laboratory Thermometer, Precautions"],
+        ["A Journey Through States of Water", "Solid, Liquid, Gas, Evaporation, Condensation, Melting, Freezing, Water Cycle"],
+        ["Methods of Separation in Everyday Life", "Handpicking, Sieving, Winnowing, Sedimentation, Decantation, Filtration, Evaporation"],
+        ["Living Creatures - Exploring Their Characteristics", "Habitats, Adaptation, Movement, Breathing, Reproduction, Growth"],
+        ["Nature's Treasures", "Natural Resources, Conservation, Renewable & Non-renewable Resources, Reduce, Reuse, Recycle"],
+        ["Beyond Earth", "Solar System, Sun, Moon, Planets, Stars, Constellations, Day & Night, Seasons"]
+      ],
+      focus: [
+        ["Most Important", "Adaptation, Balanced diet, Magnetic materials, SI units, Water cycle, Separation techniques, Solar system"],
+        ["Definitions", "Scientific method, habitat, thermometer, evaporation, natural resources, rotation and revolution"]
+      ]
+    },
+    "Maths": {
+      chapters: [
+        ["Patterns in Mathematics", "Number Patterns, Shape Patterns, Sequences, Finding Rules, Logical Thinking, Pattern Recognition"],
+        ["Lines and Angles", "Point, Line, Line Segment, Ray, Parallel Lines, Intersecting Lines, Types of Angles, Protractor"],
+        ["Number Play", "Place Value, Number System, Divisibility, Even & Odd Numbers, Multiples, Factors"],
+        ["Data Handling and Presentation", "Collecting Data, Tally Marks, Pictographs, Bar Graphs, Reading Graphs"],
+        ["Prime Time", "Prime Numbers, Composite Numbers, Factors, Multiples, Prime Factorization, Divisibility Tests"],
+        ["Perimeter and Area", "Perimeter, Area, Units of Area, Formula Application, Word Problems"],
+        ["Fractions", "Equivalent Fractions, Comparing Fractions, Simplifying Fractions, Addition & Subtraction"],
+        ["Playing with Constructions", "Line Segments, Circles, Angles, Compass, Ruler, Protractor"],
+        ["Symmetry", "Line of Symmetry, Reflection Symmetry, Rotational Symmetry, Symmetrical Shapes"],
+        ["The Other Side of Zero", "Integers, Positive & Negative Numbers, Number Line, Comparing Integers"]
+      ],
+      focus: [
+        ["Formula Topics", "Perimeter, area, fraction operations, angle measurement"],
+        ["Scoring Topics", "Prime factorization, divisibility tests, graphs, number line, symmetry"]
+      ]
+    },
+    "Social Science": {
+      chapters: [
+        ["Locating Places on the Earth", "Globe, Maps, Directions, Latitude, Longitude, Hemispheres, Time Zones"],
+        ["Oceans and Continents", "Continents, Oceans, Earth's Land & Water, Major Water Bodies"],
+        ["Landforms and Life", "Mountains, Plateaus, Plains, Deserts, Climate, Human Life"],
+        ["Timeline and Sources of History", "Timeline, Archaeological Sources, Manuscripts, Inscriptions, Coins"],
+        ["India, That is Bharat", "India's Diversity, Physical Features, Rivers, States & UTs, Cultural Heritage"],
+        ["The Beginnings of Indian Civilisation", "Indus Valley Civilization, Town Planning, Agriculture, Trade"],
+        ["India's Cultural Roots", "Vedas, Epics, Languages, Festivals, Traditions"],
+        ["Unity in Diversity", "Religion, Language, Food, Dress, Festivals, National Integration"],
+        ["Family and Community", "Types of Families, Community Life, Cooperation, Responsibilities"],
+        ["Grassroots Democracy - Part 1", "Panchayati Raj, Gram Sabha, Gram Panchayat, Local Government"],
+        ["Grassroots Democracy - Part 2", "Urban Local Bodies, Municipality, Mayor, Ward Councillor"],
+        ["Grassroots Democracy - Part 3", "Citizen Participation, Public Services, Local Administration"],
+        ["Economic Activities Around Us", "Primary, Secondary & Tertiary Activities, Occupations, Goods & Services"],
+        ["The Value of Work", "Dignity of Labour, Skilled & Unskilled Work, Teamwork"]
+      ],
+      focus: [
+        ["Map & Geography", "Latitude, longitude, continents, oceans, mountains, plains, rivers"],
+        ["History & Civics", "Sources, Indus Valley, Vedas, Gram Sabha, municipality, economic activities"]
+      ]
+    },
+    "Hindi": {
+      chapters: [
+        ["मातृभूमि", "देशप्रेम, मातृभूमि का महत्व, राष्ट्रभक्ति, कविता की भावना"],
+        ["गोल", "खेल भावना, टीमवर्क, अनुशासन, आत्मविश्वास"],
+        ["पहली बूँद", "वर्षा ऋतु, प्रकृति, जल का महत्व, पर्यावरण"],
+        ["हार की जीत", "ईमानदारी, संघर्ष, धैर्य, सफलता का महत्व"],
+        ["रहीम के दोहे", "रहीम का परिचय, दोहों का अर्थ, नैतिक शिक्षा, जीवन मूल्य"],
+        ["प्रकृति पर्व : हिमालय", "हिमालय, प्राकृतिक सौंदर्य, पर्यावरण संरक्षण"],
+        ["झाँसी की रानी", "रानी लक्ष्मीबाई, 1857 का विद्रोह, वीरता, देशभक्ति"],
+        ["दोस्ती", "मित्रता, विश्वास, सहयोग, सच्चे मित्र के गुण"],
+        ["पेड़ की बात", "पेड़ों का महत्व, पर्यावरण संरक्षण, प्रकृति से प्रेम"],
+        ["अपना गाँव", "ग्रामीण जीवन, संस्कृति, खेती, गाँव की विशेषताएँ"],
+        ["मेहनत का फल", "परिश्रम, सफलता, आत्मविश्वास, प्रेरणा"],
+        ["विज्ञान की दुनिया", "विज्ञान का महत्व, आधुनिक तकनीक, आविष्कार"]
+      ],
+      focus: [
+        ["साहित्य", "भावार्थ, शब्दार्थ, प्रश्न-उत्तर, पात्र परिचय, प्रेरक संदेश"],
+        ["अति महत्वपूर्ण", "राष्ट्रप्रेम, रहीम के दोहे, झाँसी की रानी, पर्यावरण, ग्रामीण जीवन"]
+      ]
+    },
+    "English": {
+      chapters: [
+        ["Fables and Folk Tales", "Moral Stories, Folk Tales, Character Traits, Story Sequence, Vocabulary"],
+        ["Friendship", "Friendship, Kindness, Trust, Teamwork, Poem Appreciation, Dialogue Writing"],
+        ["Nurturing Nature", "Nature, Trees, Birds, Medicinal Plants, Environment, Conservation"],
+        ["Sports and Wellness", "Sportsmanship, Fair Play, Health, Yoga, Physical Fitness"],
+        ["Culture and Tradition", "Indian Culture, Festivals, Heritage, National Symbols"]
+      ],
+      focus: [
+        ["Literature", "Moral of each story, character sketch, word meanings, question answers, poem theme"],
+        ["Grammar & Writing", "Nouns, pronouns, verbs, tenses, prepositions, paragraph, letter and dialogue writing"]
+      ]
+    },
+    "Computer": {
+      chapters: [
+        ["Computer Fundamentals", "Computer, Characteristics, IPO Cycle, Hardware, Software, Types of Computers"],
+        ["Computer Hardware", "Input Devices, Output Devices, CPU, Memory, Storage Devices"],
+        ["Operating System", "Desktop, Icons, Taskbar, File Explorer, Files & Folders"],
+        ["MS Word", "Documents, Formatting, Fonts, Paragraphs, Tables, Pictures, Save & Print"],
+        ["MS PowerPoint", "Slides, Themes, Text Boxes, Shapes, Transitions, Animations"],
+        ["MS Excel", "Workbook, Worksheet, Rows, Columns, Cells, Data Entry, Basic Formulas"],
+        ["Internet and Web", "Internet, Browser, Search Engine, Website, URL, Downloading, Uploading"],
+        ["Email", "Email ID, Attachments, CC, BCC, Email Etiquette"],
+        ["Cyber Safety", "Strong Passwords, Online Safety, Digital Footprint, Cyberbullying, Privacy"],
+        ["AI and Robotics", "Artificial Intelligence, Machine Learning Basics, Robots, Everyday AI"]
+      ],
+      focus: [
+        ["Theory", "Hardware, software, IPO cycle, CPU, storage, Windows, internet, cyber safety"],
+        ["Practical", "Word formatting, PowerPoint slides, Excel formulas, safe email practices"]
+      ]
+    },
+    "Sanskrit": {
+      chapters: [
+        ["वन्दना", "Prayer, Greetings, Sanskrit Pronunciation, Moral Values"],
+        ["मम परिवारः", "Family Members, Relationships, Introducing Family"],
+        ["मम विद्यालयः", "School, Classroom Objects, Teachers, Students"],
+        ["फलानि पुष्पाणि च", "Fruits, Flowers, Vocabulary, Gender of Nouns"],
+        ["पशवः पक्षिणः च", "Animals, Birds, Nature Vocabulary"],
+        ["समयः", "Days, Months, Time, Calendar, Numbers"],
+        ["शरीरस्य अवयवाः", "Parts of the Body, Health, Basic Vocabulary"],
+        ["भोजनम्", "Food Items, Healthy Food, Daily Meals"],
+        ["क्रीडाक्षेत्रे", "Games, Sports, Exercise, Team Spirit"],
+        ["पर्यावरणम्", "Trees, Plants, Water, Environment, Conservation"],
+        ["सदाचारः", "Good Manners, Discipline, Honesty, Respect"],
+        ["भारतम्", "India, National Symbols, Culture, Heritage"]
+      ],
+      focus: [
+        ["व्याकरण", "स्वर, व्यंजन, संज्ञा, सर्वनाम, लिङ्ग, वचन, लट् लकार, शब्दरूप, धातुरूप"],
+        ["Writing", "Fill in the blanks, matching, translation, picture description, short answers"]
+      ]
+    }
+  },
+  "Class 7": {
+    "Science": {
+      chapters: [
+        ["Nutrition in Plants", "Autotrophic & Heterotrophic Nutrition, Photosynthesis, Chlorophyll, Stomata, Parasites, Saprotrophs"],
+        ["Nutrition in Animals", "Human Digestive System, Alimentary Canal, Digestion Process, Ruminants, Amoeba"],
+        ["Heat", "Temperature, Clinical Thermometer, Laboratory Thermometer, Conductors, Conduction, Convection, Radiation"],
+        ["Acids, Bases and Salts", "Acids, Bases, Indicators, Neutralisation, Litmus, Natural Indicators"],
+        ["Physical and Chemical Changes", "Physical Change, Chemical Change, Rusting, Crystallisation, Reversible Changes"],
+        ["Respiration in Organisms", "Aerobic Respiration, Anaerobic Respiration, Human Respiratory System"],
+        ["Transportation in Animals and Plants", "Circulatory System, Heart, Blood, Xylem, Phloem, Excretion"],
+        ["Reproduction in Plants", "Sexual & Asexual Reproduction, Pollination, Fertilisation, Seed Dispersal"],
+        ["Motion and Time", "Motion, Speed, Time, Distance-Time Graph, Uniform & Non-uniform Motion"],
+        ["Electric Current and Its Effects", "Electric Circuit, Symbols, Heating Effect, Electric Fuse, Electromagnet"],
+        ["Light", "Reflection, Plane Mirror, Image Formation, Periscope, Kaleidoscope, Rainbow"],
+        ["Forests: Our Lifeline", "Forest Ecosystem, Food Chain, Food Web, Biodiversity, Decomposers"],
+        ["Wastewater Story", "Wastewater, Sewage Treatment, Water Pollution, Sanitation, Water Conservation"]
+      ],
+      focus: [
+        ["Experiments", "Photosynthesis, indicators, heat transfer, electric circuit, reflection"],
+        ["Diagrams", "Digestive system, respiratory system, heart, flower, distance-time graph"]
+      ]
+    },
+    "Mathematics": {
+      chapters: [
+        ["Integers", "Positive & Negative Integers, Number Line, Operations, Properties"],
+        ["Fractions and Decimals", "Types, Equivalent Fractions, Operations, Decimal Conversion"],
+        ["Data Handling", "Mean, Median, Mode, Range, Bar Graphs, Double Bar Graphs"],
+        ["Simple Equations", "Variables, Algebraic Expressions, Solving Equations, Word Problems"],
+        ["Lines and Angles", "Complementary, Supplementary, Vertically Opposite, Transversal, Parallel Lines"],
+        ["The Triangle and Its Properties", "Triangle Types, Angle Sum, Exterior Angle, Medians, Altitudes"],
+        ["Comparing Quantities", "Ratio, Percentage, Profit & Loss, Discount, Simple Interest"],
+        ["Rational Numbers", "Number Line, Standard Form, Comparison, Operations"],
+        ["Perimeter and Area", "Formulas, Rectangle, Square, Triangle, Circle Basics, Unit Conversion"],
+        ["Algebraic Expressions", "Terms, Coefficients, Like & Unlike Terms, Addition, Subtraction"],
+        ["Exponents and Powers", "Laws of Exponents, Standard Form, Scientific Notation"],
+        ["Symmetry", "Line Symmetry, Rotational Symmetry, Reflection, Order of Rotation"],
+        ["Visualising Solid Shapes", "3D Shapes, Nets, Faces, Edges, Vertices, Cross Sections"]
+      ],
+      focus: [
+        ["High Scoring", "Integer rules, fraction operations, equations, percentage, simple interest"],
+        ["Geometry", "Angles, triangles, perimeter-area formulas, symmetry, nets of solids"]
+      ]
+    },
+    "Social Science": {
+      chapters: [
+        ["History: Tracing Changes", "Historical Sources, Manuscripts, Inscriptions, Archaeology"],
+        ["History: Delhi Sultans", "Dynasties, Administration, Market Control, Expansion"],
+        ["History: Mughal Empire", "Babur, Akbar, Mansabdari System, Administration"],
+        ["History: Devotional Paths", "Bhakti Movement, Sufism, Kabir, Guru Nanak"],
+        ["Geography: Environment", "Natural Environment, Human Environment, Components, Ecosystem"],
+        ["Geography: Inside Our Earth", "Earth's Layers, Rocks, Minerals, Crust, Mantle, Core"],
+        ["Geography: Air and Water", "Atmosphere, Weather, Climate, Water Cycle, Conservation"],
+        ["Civics: On Equality", "Equality, Indian Constitution, Universal Adult Franchise"],
+        ["Civics: Government in Health", "Public Health, Private Health, Healthcare Facilities"],
+        ["Civics: State Government", "Legislative Assembly, MLA, Chief Minister"],
+        ["Civics: Media and Markets", "Media Types, Advertising, Bias, Producers, Consumers"]
+      ],
+      focus: [
+        ["History", "Sources, Cholas, Delhi Sultanate, Akbar's policies, Bhakti and Sufism"],
+        ["Geography/Civics", "Environment, earth layers, volcanoes, water cycle, equality, MLA, media bias"]
+      ]
+    },
+    "English": {
+      chapters: [
+        ["Honeycomb", "Three Questions, A Gift of Chappals, Gopal and the Hilsa Fish, Quality, Expert Detectives, Fire, Cricket"],
+        ["Poems", "The Squirrel, The Rebel, The Shed, Chivvy, Trees, Mystery of the Talking Fan"],
+        ["An Alien Hand", "The Tiny Teacher, Bringing Up Kari, The Desert, Golu, Chandni, The Bear Story"],
+        ["Grammar", "Nouns, Pronouns, Verbs, Tenses, Articles, Prepositions, Voice, Speech, Modals"],
+        ["Writing Skills", "Paragraph, Story, Letter, Notice, Message, Diary Entry, Speech, Article"]
+      ],
+      focus: [
+        ["Literature", "Chapter summaries, character sketches, themes, morals, word meanings, RTC questions"],
+        ["Grammar/Writing", "Tenses, articles, prepositions, voice, speech, letter, notice, story, diary entry"]
+      ]
+    },
+    "Hindi": {
+      chapters: [
+        ["वसंत भाग 2", "अध्याय सारांश, पात्र-चित्रण, कविता का भावार्थ, शब्दार्थ, प्रश्न-उत्तर"],
+        ["बाल महाभारत कथा", "पात्र परिचय, घटनाक्रम, धर्म एवं नैतिक शिक्षा, युद्ध के कारण"],
+        ["व्याकरण", "संज्ञा, सर्वनाम, विशेषण, क्रिया, काल, कारक, मुहावरे, पर्यायवाची, विलोम"],
+        ["लेखन कौशल", "पत्र लेखन, अनुच्छेद, निबंध, संवाद, कहानी, सूचना लेखन, चित्र वर्णन"]
+      ],
+      focus: [
+        ["साहित्य", "अध्याय सारांश, पात्र-चित्रण, कविता भावार्थ, शब्दार्थ, प्रश्न-उत्तर"],
+        ["व्याकरण और लेखन", "संज्ञा, सर्वनाम, विशेषण, क्रिया, काल, पत्र, अनुच्छेद, निबंध, संवाद"]
+      ]
+    },
+    "Sanskrit": {
+      chapters: [
+        ["सुभाषितानि", "Moral Values, Good Conduct, Sanskrit Verses, Life Lessons"],
+        ["दुर्बुद्धिः विनश्यति", "Good vs Evil, Wisdom, Moral Story, Decision Making"],
+        ["स्वावलम्बनम्", "Self-Reliance, Hard Work, Confidence, Independence"],
+        ["हास्यबालकविसम्मेलनम्", "Humour, Poetry, Recitation, Literary Appreciation"],
+        ["पण्डिता रमाबाई", "Women's Education, Social Reform, Biography, Inspiration"],
+        ["सदाचारः", "Good Habits, Discipline, Respect, Moral Behaviour"],
+        ["संकल्पः सिद्धिदायकः", "Determination, Goal Setting, Success Through Effort"],
+        ["त्रिवर्णः ध्वजः", "National Flag, Patriotism, National Symbols"],
+        ["विश्वबन्धुत्वम्", "Universal Brotherhood, Peace, Unity, Humanity"],
+        ["विद्याधनम् सर्वधनप्रधानम्", "Importance of Education, Knowledge, Learning"]
+      ],
+      focus: [
+        ["Grammar", "शब्दरूप, धातुरूप, लकार, विभक्ति, लिंग, वचन, संज्ञा, सर्वनाम"],
+        ["Writing", "अनुवाद, चित्र वर्णन, वाक्य निर्माण, संवाद, रिक्त स्थान"]
+      ]
+    },
+    "Computer": {
+      chapters: [
+        ["Number System", "Binary, Decimal, Binary to Decimal, Decimal to Binary, Place Value"],
+        ["Computer Hardware and Software", "CPU, Memory, Input, Output, Storage, System Software, Application Software"],
+        ["Windows Operating System", "Desktop, Taskbar, File Explorer, File Management, Shortcut Keys"],
+        ["MS Word Advanced", "Tables, WordArt, Page Borders, Header & Footer, Mail Merge"],
+        ["MS Excel", "Cell Referencing, Formulas, SUM, AVERAGE, MAX, MIN, Charts"],
+        ["MS PowerPoint", "Themes, Slide Master, Transitions, Animations, Hyperlinks"],
+        ["Internet Services", "Browser, Search Engine, URL, Email, Cloud Storage, Safe Internet"],
+        ["HTML Introduction", "HTML Structure, Tags, Attributes, Headings, Lists, Images, Hyperlinks"],
+        ["Cyber Safety", "Passwords, Phishing, Malware, Cyberbullying, Privacy, Digital Footprint"],
+        ["AI and Robotics", "AI Basics, Machine Learning, Robotics, AI Applications"]
+      ],
+      focus: [
+        ["Theory", "Number system, hardware, software, Windows, internet, cyber safety, AI"],
+        ["Practical", "Word formatting, Excel formulas, PowerPoint presentation, HTML webpage, email"]
+      ]
+    }
+  },
+  "Class 8": {
+    "Science": {
+      chapters: [
+        ["Crop Production and Management", "Agriculture, Soil Preparation, Sowing, Irrigation, Manure, Fertilizers, Harvesting"],
+        ["Microorganisms: Friend and Foe", "Bacteria, Fungi, Algae, Protozoa, Useful Microbes, Food Preservation, Diseases, Nitrogen Fixation"],
+        ["Synthetic Fibres and Plastics", "Fibres, Polymers, Nylon, Polyester, Rayon, Plastics, Biodegradable Waste, Pollution"],
+        ["Materials: Metals and Non-metals", "Properties of Metals, Non-metals, Reactivity, Conductivity, Corrosion, Uses"],
+        ["Coal and Petroleum", "Fossil Fuels, Coal, Petroleum, Natural Gas, Refining, Conservation, Exhaustible Resources"],
+        ["Combustion and Flame", "Combustion, Fire Control, Types of Flame, Fuel, Calorific Value, Safety"],
+        ["Conservation of Plants and Animals", "Deforestation, Wildlife Sanctuaries, National Parks, Red Data Book, Reforestation"],
+        ["Cell - Structure and Functions", "Cell, Cell Membrane, Nucleus, Cytoplasm, Plant Cell, Animal Cell, Microscopes"],
+        ["Reproduction in Animals", "Sexual Reproduction, Asexual Reproduction, Fertilisation, Embryo, Viviparous, Oviparous"],
+        ["Reaching the Age of Adolescence", "Puberty, Hormones, Endocrine Glands, Reproductive Health, Secondary Sexual Characters"],
+        ["Force and Pressure", "Force, Contact and Non-contact Forces, Pressure, Atmospheric Pressure"],
+        ["Friction", "Types of Friction, Advantages, Disadvantages, Reducing Friction, Lubricants"],
+        ["Sound", "Vibrations, Amplitude, Frequency, Audible Range, Human Ear, Noise, Echo"],
+        ["Chemical Effects of Electric Current", "Conductors, Electrolysis, Electroplating, Electric Conductivity"],
+        ["Some Natural Phenomena", "Lightning, Charges, Earthquake, Seismic Safety, Protection"],
+        ["Light", "Laws of Reflection, Images, Mirrors, Dispersion, Shadows, Pinhole Camera"],
+        ["Stars and the Solar System", "Planets, Constellations, Moon, Phases, Artificial Satellites, Solar System"],
+        ["Pollution of Air and Water", "Air Pollution, Water Pollution, Causes, Effects, Prevention, Conservation"]
+      ],
+      focus: [
+        ["Core", "Cells, microorganisms, metals and non-metals, friction, sound, light"],
+        ["Exam", "Coal and petroleum, adolescence, natural phenomena, air and water pollution"]
+      ]
+    },
+    "Mathematics": {
+      chapters: [
+        ["Rational Numbers", "Representation, Properties, Operations, Standard Form"],
+        ["Linear Equations in One Variable", "Forming Equations, Word Problems, Application of Equations"],
+        ["Understanding Quadrilaterals", "Polygons, Sum of Angles, Types of Quadrilaterals, Diagonals"],
+        ["Practical Geometry", "Constructing Quadrilaterals, Measurements, Accuracy"],
+        ["Data Handling", "Bar Graphs, Pie Charts, Probability, Interpretation"],
+        ["Squares and Square Roots", "Perfect Squares, Square Roots, Estimation, Puzzles"],
+        ["Cubes and Cube Roots", "Perfect Cubes, Cube Roots, Patterns"],
+        ["Comparing Quantities", "Ratio, Percentage, Profit and Loss, Discount, Compound Interest"],
+        ["Algebraic Expressions and Identities", "Expressions, Identities, Multiplication, Factorisation Basics"],
+        ["Visualising Solid Shapes", "3D Objects, Views, Nets, Surface, Edge, Vertex"],
+        ["Mensuration", "Area, Surface Area, Volume, Unit Conversion"],
+        ["Exponents and Powers", "Laws, Standard Form, Very Large and Small Numbers"],
+        ["Direct and Inverse Proportions", "Variation, Application, Tables"],
+        ["Factorisation", "Common Factor, Grouping, Identities, Division of Expressions"],
+        ["Introduction to Graphs", "Cartesian Plane, Plotting Points, Linear Graphs"],
+        ["Playing with Numbers", "Divisibility, Number Patterns, Generalization"]
+      ],
+      focus: [
+        ["Arithmetic", "Rational numbers, percentages, profit and loss, mensuration"],
+        ["Algebra-Geometry", "Quadrilaterals, factorisation, graphs, cube and square roots"]
+      ]
+    },
+    "Social Science": {
+      chapters: [
+        ["History: How, When and Where", "Sources, Periodisation, New Terms, Colonial History"],
+        ["History: From Trade to Territory", "East India Company, Expansion, Administration, Revenue"],
+        ["History: Ruling the Countryside", "Land Revenue, Indigo, Zamindars, Peasants"],
+        ["History: Tribals, Dikus and the Vision of a Golden Age", "Tribal Life, Forests, Resistance, Uprisings"],
+        ["History: When People Rebel", "1857 Revolt, Causes, Leaders, Outcomes"],
+        ["History: Colonialism and the City", "Delhi as Capital, Urban Planning, Imperial City"],
+        ["History: Weavers, Iron Smelters and Factory Owners", "Handicrafts, Industry, Technology, Labour"],
+        ["History: Civilising the Native, Educating the Nation", "Education, Reform, Colonial Policy"],
+        ["History: Women, Caste and Reform", "Social Reform, Women, Caste, Education"],
+        ["History: The Making of the National Movement", "Freedom Struggle, INC, Gandhian Era"],
+        ["History: India After Independence", "Integration, Constitution, Planning, Democracy"],
+        ["Geography: Resources", "Natural Resources, Types, Conservation, Sustainable Use"],
+        ["Geography: Land, Soil, Water, Natural Vegetation and Wildlife", "Land Use, Soil, Forests, Wildlife, Conservation"],
+        ["Geography: Agriculture", "Farming Types, Crops, Irrigation, Technology, Challenges"],
+        ["Geography: Industries", "Types of Industries, Location, Production, Pollution"],
+        ["Geography: Human Resources", "Population, Literacy, Health, Work, Quality of Life"],
+        ["Civics: The Indian Constitution", "Preamble, Rights, Equality, Liberty, Justice"],
+        ["Civics: Understanding Secularism", "Secular State, Religious Freedom, Equality"],
+        ["Civics: Why Do We Need a Parliament?", "Representation, Elections, Law Making, Debate"],
+        ["Civics: Understanding Laws", "Rule of Law, Legislation, Democratic Rights"],
+        ["Civics: Judiciary", "Courts, Independence, Justice, Public Interest"],
+        ["Civics: Social Justice and the Marginalised", "Equality, Rights, Reservations, Inclusion"],
+        ["Civics: Public Facilities", "Water, Health, Education, Public Services"],
+        ["Civics: Law and Social Justice", "Labour Rights, Safety, Regulation, Welfare"]
+      ],
+      focus: [
+        ["History", "1857 revolt, tribal resistance, indigo, nationalism, post-independence India"],
+        ["Geography/Civics", "Resources, agriculture, industry, Constitution, Parliament, judiciary, public facilities"]
+      ]
+    },
+    "English": {
+      chapters: [
+        ["Honeydew", "The Best Christmas Present in the World, The Tsunami, Glimpses of the Past, Bepin Choudhury's Lapse of Memory, The Summit Within, This is Jody's Fawn, A Visit to Cambridge, A Short Monsoon Diary, The Great Stone Face I, The Great Stone Face II"],
+        ["Poems", "The Ant and the Cricket, Geography Lesson, Macavity, The Last Bargain, The School Boy, The Duck and the Kangaroo, When I set out for Lyonnesse, On the Grasshopper and Cricket"],
+        ["It So Happened", "How the Camel Got His Hump, Children at Work, The Selfish Giant, The Treasure Within, Princess September, The Fight, The Open Window, Jalebis, The Comet I, The Comet II"],
+        ["Grammar", "Tenses, modals, voice, reported speech, subject-verb agreement, articles, prepositions"],
+        ["Writing", "Paragraph, notice, letter, story, diary, message, speech, article"]
+      ],
+      focus: [
+        ["Literature", "Theme, moral, character sketch, word meanings, poem appreciation"],
+        ["Language Work", "Grammar correction, writing skills, comprehension, reference to context"]
+      ]
+    },
+    "Hindi": {
+      chapters: [
+        ["मुख्य गद्य-पद्य", "कहानी, कविता, निबंध, संवाद, भावार्थ, पात्र-चित्रण"],
+        ["व्याकरण", "संज्ञा, सर्वनाम, विशेषण, क्रिया, काल, कारक, विलोम, पर्यायवाची, मुहावरे"],
+        ["लेखन कौशल", "पत्र, अनुच्छेद, निबंध, सूचना, संवाद, कहानी लेखन"],
+        ["अपठित गद्यांश", "समझ, तथ्य पहचान, शब्दार्थ, प्रश्न-उत्तर"]
+      ],
+      focus: [
+        ["Core", "भावार्थ, शब्दार्थ, प्रश्न-उत्तर, व्याकरण, रचना"],
+        ["Writing", "पत्र, अनुच्छेद, निबंध, संवाद, सूचना"]
+      ]
+    },
+    "Sanskrit": {
+      chapters: [
+        ["संस्कृत संवाद", "परिचय, वार्तालाप, सरल वाक्य, अनुवाद"],
+        ["शब्दरूप", "राम, बालक, लता, फल, नदी, गुरु, हरि"],
+        ["धातुरूप", "पठ्, गम्, लिख्, खाद्, कृ, वद्, भू"],
+        ["व्याकरण", "संज्ञा, सर्वनाम, विशेषण, क्रिया, अव्यय, संधि, समास"],
+        ["लेखन", "अनुवाद, वाक्य निर्माण, चित्र वर्णन, रिक्त स्थान"]
+      ],
+      focus: [
+        ["Grammar", "शब्दरूप, धातुरूप, लकार, विभक्ति, वचन, लिंग"],
+        ["Writing", "अनुवाद, वाक्य निर्माण, चित्र वर्णन"]
+      ]
+    },
+    "Computer": {
+      chapters: [
+        ["Computer Fundamentals", "IPO cycle, hardware, software, memory, peripheral devices"],
+        ["Operating System", "Desktop, file management, folders, shortcuts, settings"],
+        ["MS Word", "Tables, formatting, page setup, headers, footers, mail merge"],
+        ["MS Excel", "Workbook, worksheet, cell references, formulas, charts"],
+        ["MS PowerPoint", "Themes, slide master, transitions, animations, hyperlinks"],
+        ["Internet and Cyber Safety", "Browser, search engine, URL, phishing, privacy, digital footprint"],
+        ["HTML", "Structure, tags, headings, paragraphs, lists, links, images"],
+        ["AI and Robotics", "AI basics, ML idea, robotics, everyday applications"]
+      ],
+      focus: [
+        ["Theory", "Hardware/software, OS, internet, cyber safety, HTML"],
+        ["Practical", "Word, Excel, PowerPoint, simple HTML page"]
+      ]
+    }
+  },
+  "Class 9": {
+    "Science": {
+      chapters: [
+        ["Matter in Our Surroundings", "States of Matter, Diffusion, Temperature, Change of State"],
+        ["Is Matter Around Us Pure", "Pure Substances, Mixtures, Solutions, Separation, Suspension, Colloids"],
+        ["Atoms and Molecules", "Laws of Chemical Combination, Atomic Mass, Molecular Mass, Formulae"],
+        ["Structure of the Atom", "Electron, Proton, Neutron, Shells, Valency, Isotopes"],
+        ["The Fundamental Unit of Life", "Cell, Cell Membrane, Nucleus, Organelles, Plant and Animal Cells"],
+        ["Tissues", "Plant Tissues, Animal Tissues, Meristematic, Permanent, Epithelial, Connective"],
+        ["Diversity in Living Organisms", "Classification, Five Kingdoms, Plant and Animal Groups"],
+        ["Motion", "Distance, Displacement, Speed, Velocity, Acceleration, Graphs"],
+        ["Force and Laws of Motion", "Inertia, Momentum, Newton's Laws, Balanced and Unbalanced Forces"],
+        ["Gravitation", "Free Fall, Mass, Weight, Buoyancy, Thrust, Archimedes Principle"],
+        ["Work and Energy", "Work, Power, Kinetic Energy, Potential Energy, Conservation"],
+        ["Sound", "Production, Propagation, Amplitude, Frequency, Echo, Human Ear"],
+        ["Why Do We Fall Ill", "Health, Disease, Causes, Infectious and Non-infectious Diseases, Prevention"],
+        ["Natural Resources", "Air, Water, Soil, Forests, Biogeochemical Cycles, Sustainable Use"],
+        ["Improvement in Food Resources", "Crop Variety, Cropping Patterns, Manure, Fertilisers, Animal Husbandry"]
+      ],
+      focus: [
+        ["Physics", "Motion, force, gravitation, work and energy, sound"],
+        ["Biology and Chemistry", "Cell, tissues, atoms, molecules, diseases, food resources"]
+      ]
+    },
+    "Mathematics": {
+      chapters: [
+        ["Number Systems", "Rational and Irrational Numbers, Real Numbers, Decimal Expansions"],
+        ["Polynomials", "Coefficients, Zeros, Remainder Theorem, Factor Theorem"],
+        ["Coordinate Geometry", "Coordinates, Quadrants, Plotting Points"],
+        ["Linear Equations in Two Variables", "Solution Set, Graph, Word Problems"],
+        ["Introduction to Euclid's Geometry", "Axioms, Postulates, Geometric Reasoning"],
+        ["Lines and Angles", "Angle Pairs, Transversal, Parallel Lines, Properties"],
+        ["Triangles", "Congruence, Inequalities, Angle Sum Property"],
+        ["Quadrilaterals", "Parallelogram, Rectangle, Rhombus, Square, Properties"],
+        ["Areas of Parallelograms and Triangles", "Area Formulas, Base and Height, Comparison"],
+        ["Circles", "Chord, Arc, Angle at Centre, Cyclic Concepts"],
+        ["Constructions", "Bisectors, Triangles, Geometric Construction"],
+        ["Heron's Formula", "Triangle Area, Semi-perimeter, Applications"],
+        ["Surface Areas and Volumes", "Cube, Cuboid, Cylinder, Cone, Sphere"],
+        ["Statistics", "Mean, Median, Mode, Frequency, Graphical Representation"],
+        ["Probability", "Experimental Probability, Outcomes, Events"]
+      ],
+      focus: [
+        ["Algebra", "Polynomials, linear equations, factor theorem, coordinate geometry"],
+        ["Geometry and Data", "Triangles, quadrilaterals, circles, mensuration, statistics, probability"]
+      ]
+    },
+    "Social Science": {
+      chapters: [
+        ["History: The French Revolution", "Causes, Events, Rights, Reforms, Society"],
+        ["History: Socialism in Europe and the Russian Revolution", "Industrialisation, Russian Revolution, Bolsheviks"],
+        ["History: Nazism and the Rise of Hitler", "Weimar Republic, Hitler, Propaganda, Nazi ideology"],
+        ["History: Forest Society and Colonialism", "Colonial Forestry, Tribes, Resistance, Forest Rules"],
+        ["History: Pastoralists in the Modern World", "Nomads, Migration, Livelihood, Colonial Change"],
+        ["Geography: India - Size and Location", "Maps, Position, Neighbours, Time, Area"],
+        ["Geography: Physical Features of India", "Himalayas, Plains, Peninsular Plateau, Islands"],
+        ["Geography: Drainage", "Rivers, Lakes, River Systems, Water use"],
+        ["Geography: Climate", "Weather, Monsoon, Climate Factors, Seasons"],
+        ["Geography: Natural Vegetation and Wild Life", "Forest Types, Conservation, Biodiversity"],
+        ["Geography: Population", "Distribution, Density, Growth, Composition, Migration"],
+        ["Civics: What is Democracy? Why Democracy?", "Features, merits, comparisons, democratic rights"],
+        ["Civics: Constitutional Design", "Constituent Assembly, Preamble, Values"],
+        ["Civics: Electoral Politics", "Elections, Voting, Political Competition, Representation"],
+        ["Civics: Working of Institutions", "Parliament, Executive, Judiciary, Decision Making"],
+        ["Civics: Democratic Rights", "Fundamental Rights, Equality, Justice, Freedom"],
+        ["Economics: The Story of Village Palampur", "Production, farming, resources, labour, capital"],
+        ["Economics: People as Resource", "Education, health, skills, unemployment"],
+        ["Economics: Poverty as a Challenge", "Poverty, indicators, causes, reduction"],
+        ["Economics: Food Security in India", "Buffer stock, PDS, hunger, food security"]
+      ],
+      focus: [
+        ["History", "French Revolution, Russian Revolution, Nazism, colonial forests, pastoralists"],
+        ["Geography/Civics/Economics", "Climate, population, democracy, elections, rights, poverty, food security"]
+      ]
+    },
+    "English": {
+      chapters: [
+        ["Beehive - Prose", "The Fun They Had, The Sound of Music, The Little Girl, A Truly Beautiful Mind, The Snake and the Mirror, My Childhood, Reach for the Top, Kathmandu, If I Were You"],
+        ["Beehive - Poems", "The Road Not Taken, Wind, Rain on the Roof, The Lake Isle of Innisfree, A Legend of the Northland, No Men Are Foreign, On Killing a Tree, A Slumber Did My Spirit Seal"],
+        ["Moments", "The Lost Child, The Adventures of Toto, Iswaran the Storyteller, In the Kingdom of Fools, The Happy Prince, Weathering the Storm in Ersama, The Last Leaf, A House Is Not a Home, The Accidental Tourist, The Beggar"],
+        ["Grammar", "Tenses, subject-verb agreement, modals, articles, prepositions, voice, speech"],
+        ["Writing", "Diary, story, paragraph, letter, notice, descriptive writing"]
+      ],
+      focus: [
+        ["Literature", "Theme, summary, character sketch, poem devices, reference-to-context"],
+        ["Language", "Grammar accuracy, vocabulary, writing formats, comprehension"]
+      ]
+    },
+    "Hindi": {
+      chapters: [
+        ["गद्य और पद्य", "सारांश, भावार्थ, पात्र-चित्रण, संदर्भ, प्रश्न-उत्तर"],
+        ["व्याकरण", "संज्ञा, सर्वनाम, विशेषण, क्रिया, काल, वाक्य-रचना, मुहावरे"],
+        ["रचना", "पत्र, अनुच्छेद, निबंध, संवाद, सूचना, कहानी"],
+        ["अपठित गद्यांश", "बोध, तथ्य पहचान, शब्दार्थ, प्रश्न-उत्तर"]
+      ],
+      focus: [
+        ["Core", "भावार्थ, शब्दार्थ, प्रश्न-उत्तर, व्याकरण, रचना"],
+        ["Writing", "पत्र, अनुच्छेद, निबंध, संवाद, सूचना"]
+      ]
+    },
+    "Sanskrit": {
+      chapters: [
+        ["शब्दरूप", "राम, बालक, लता, फल, नदी, गुरु, हरि"],
+        ["धातुरूप", "पठ्, गम्, लिख्, खाद्, कृ, वद्, भू"],
+        ["वाक्य निर्माण", "सरल वाक्य, अनुवाद, संवाद, शुद्धि"],
+        ["व्याकरण", "संज्ञा, सर्वनाम, लिंग, वचन, विभक्ति, लकार, अव्यय"]
+      ],
+      focus: [
+        ["Grammar", "शब्दरूप, धातुरूप, विभक्ति, लकार, वचन, लिंग"],
+        ["Writing", "अनुवाद, वाक्य निर्माण, संवाद"]
+      ]
+    },
+    "Computer": {
+      chapters: [
+        ["Computer Basics", "Hardware, software, memory, devices, operating system"],
+        ["Documents and Spreadsheets", "MS Word, MS Excel, formatting, formulas, charts"],
+        ["Presentations", "PowerPoint slides, layouts, transitions, animations"],
+        ["Internet and Safety", "Search engines, browsing, email, cybersecurity, ethics"],
+        ["Programming/Logic", "Problem solving, algorithms, flowcharts, basics of coding"],
+        ["HTML/Web", "Basic webpage structure, headings, paragraphs, links, images"]
+      ],
+      focus: [
+        ["Theory", "OS, documents, spreadsheets, internet safety, HTML, logic"],
+        ["Practical", "Word, Excel, PowerPoint, basic webpage creation"]
+      ]
+    }
+  },
+  "Class 10": {
+    "Science": {
+      chapters: [
+        ["Chemical Reactions and Equations", "Types of Reactions, Balancing, Oxidation, Reduction, Corrosion, Rancidity"],
+        ["Acids, Bases and Salts", "Properties, pH, Indicators, Neutralisation, Common Salts"],
+        ["Metals and Non-metals", "Physical and Chemical Properties, Reactivity, Extraction, Corrosion"],
+        ["Carbon and Its Compounds", "Covalent Bonding, Hydrocarbons, Functional Groups, Soaps, Detergents"],
+        ["Periodic Classification of Elements", "Mendeleev, Modern Periodic Table, Groups, Periods, Trends"],
+        ["Life Processes", "Nutrition, Respiration, Transportation, Excretion"],
+        ["Control and Coordination", "Nervous System, Reflex Action, Hormones, Plant Hormones"],
+        ["How Do Organisms Reproduce?", "Asexual and Sexual Reproduction, Human Reproduction, Reproductive Health"],
+        ["Heredity and Evolution", "Traits, Inheritance, Mendel, Sex Determination, Evolution"],
+        ["Light - Reflection and Refraction", "Laws, Mirrors, Lenses, Refraction, Images, Applications"],
+        ["The Human Eye and the Colourful World", "Eye defects, vision, scattering, atmospheric effects"],
+        ["Electricity", "Current, Potential Difference, Resistance, Series and Parallel Circuits, Heating Effect"],
+        ["Magnetic Effects of Electric Current", "Magnetic Field, Electromagnet, Motor, Generator, Fleming Rules"],
+        ["Our Environment", "Ecosystem, Food Chain, Ozone, Waste Management"],
+        ["Sustainable Management of Natural Resources", "Conservation, Forests, Water, Stakeholder Approach"]
+      ],
+      focus: [
+        ["High Weightage", "Chemical reactions, carbon compounds, heredity, electricity, light, magnetism"],
+        ["Diagrams", "Human eye, reproduction, circuits, lens ray diagrams, periodic table"]
+      ]
+    },
+    "Mathematics": {
+      chapters: [
+        ["Real Numbers", "Euclid's Division Lemma, Fundamental Theorem of Arithmetic, Decimal Expansions"],
+        ["Polynomials", "Zeros, Division Algorithm, Factorisation"],
+        ["Pair of Linear Equations in Two Variables", "Graphical Method, Algebraic Methods, Word Problems"],
+        ["Quadratic Equations", "Standard Form, Roots, Factorisation, Formula Method"],
+        ["Arithmetic Progressions", "Nth Term, Sum of Terms, Applications"],
+        ["Triangles", "Similarity, Pythagoras Theorem, Area Ratios"],
+        ["Coordinate Geometry", "Distance Formula, Section Formula, Area of Triangle"],
+        ["Introduction to Trigonometry", "Ratios, Identities, Values of Standard Angles"],
+        ["Some Applications of Trigonometry", "Heights and Distances"],
+        ["Circles", "Tangents, Secants, Tangent Theorem"],
+        ["Constructions", "Dividing Segments, Similar Triangles, Tangents"],
+        ["Areas Related to Circles", "Sector, Segment, Area, Circumference"],
+        ["Surface Areas and Volumes", "Cuboid, Cylinder, Cone, Sphere, Hemisphere"],
+        ["Statistics", "Mean, Median, Mode, Ogive, Frequency Distribution"],
+        ["Probability", "Classical Probability, Outcomes, Events"]
+      ],
+      focus: [
+        ["Algebra", "Real numbers, linear equations, quadratic equations, AP"],
+        ["Geometry and Trigonometry", "Triangles, circles, construction, heights and distances, mensuration"]
+      ]
+    },
+    "Social Science": {
+      chapters: [
+        ["History: The Rise of Nationalism in Europe", "French Revolution, Nation State, Liberalism, Unification"],
+        ["History: Nationalism in India", "Non-cooperation, Civil Disobedience, Gandhian movement"],
+        ["History: The Making of a Global World", "Trade, Colonisation, World Economy, Migration"],
+        ["History: The Age of Industrialisation", "Factories, labour, technology, markets"],
+        ["History: Print Culture and the Modern World", "Printing, ideas, reading publics, censorship"],
+        ["Geography: Resources and Development", "Types of Resources, Development, Planning, Sustainable use"],
+        ["Geography: Forest and Wildlife Resources", "Conservation, biodiversity, endangered species"],
+        ["Geography: Water Resources", "Dams, multipurpose projects, water scarcity"],
+        ["Geography: Agriculture", "Cropping patterns, major crops, farming methods"],
+        ["Geography: Minerals and Energy Resources", "Types, distribution, conservation"],
+        ["Geography: Manufacturing Industries", "Location, classification, pollution, industrial regions"],
+        ["Geography: Lifelines of National Economy", "Transport, communication, trade, tourism"],
+        ["Civics: Power Sharing", "Belgium, Sri Lanka, forms of power sharing"],
+        ["Civics: Federalism", "Federal system, devolution, local government"],
+        ["Civics: Gender, Religion and Caste", "Equality, representation, social division"],
+        ["Civics: Political Parties", "Party system, role, challenges, reform"],
+        ["Civics: Outcomes of Democracy", "Accountability, legitimacy, development, rights"],
+        ["Economics: Development", "Goals, income, human development, sustainability"],
+        ["Economics: Sectors of the Indian Economy", "Primary, secondary, tertiary, organized sector"],
+        ["Economics: Money and Credit", "Formal and informal credit, money as medium"],
+        ["Economics: Globalisation and the Indian Economy", "MNCs, trade, markets, integration"],
+        ["Economics: Consumer Rights", "Consumer awareness, rights, protection"]
+      ],
+      focus: [
+        ["History", "Nationalism, global world, industrialisation, print culture"],
+        ["Geography/Civics/Economics", "Resources, agriculture, industry, power sharing, federalism, development, consumer rights"]
+      ]
+    },
+    "English": {
+      chapters: [
+        ["First Flight", "A Letter to God, Nelson Mandela, Two Stories about Flying, From the Diary of Anne Frank, The Hundred Dresses, Glimpses of India, Mijbil the Otter, Madam Rides the Bus, The Proposal"],
+        ["Poems", "Dust of Snow, Fire and Ice, A Tiger in the Zoo, How to Tell Wild Animals, The Ball Poem, Amanda, Animals, The Trees, Fog, The Tale of Custard the Dragon, For Anne Gregory"],
+        ["Footprints Without Feet", "A Triumph of Surgery, The Thief's Story, The Midnight Visitor, A Question of Trust, Footprints without Feet, The Making of a Scientist, The Necklace, The Hack Driver, Bholi, The Book That Saved the Earth"],
+        ["Grammar", "Tenses, clauses, reported speech, passive voice, modals, determiners, prepositions"],
+        ["Writing", "Letter, analytic paragraph, story, article, report, diary, formal/informal formats"]
+      ],
+      focus: [
+        ["Literature", "Theme, summary, character sketch, poem devices, RTC"],
+        ["Language", "Grammar accuracy, writing formats, comprehension, editing"]
+      ]
+    },
+    "Hindi": {
+      chapters: [
+        ["गद्य और पद्य", "सारांश, भावार्थ, पात्र-चित्रण, संदर्भ, प्रश्न-उत्तर"],
+        ["व्याकरण", "संधि, समास, उपसर्ग, प्रत्यय, वाक्य-विन्यास, काल, अलंकार"],
+        ["लेखन", "पत्र, अनुच्छेद, निबंध, सूचना, विज्ञापन, संवाद, कहानी"],
+        ["अपठित", "गद्यांश, पद्यांश, तथ्य, बोध, शब्दार्थ"]
+      ],
+      focus: [
+        ["Core", "भावार्थ, शब्दार्थ, प्रश्न-उत्तर, व्याकरण, रचना"],
+        ["Writing", "पत्र, अनुच्छेद, निबंध, सूचना, विज्ञापन"]
+      ]
+    },
+    "Sanskrit": {
+      chapters: [
+        ["शब्दरूप", "नर, फल, नदी, गुरु, पितृ, मातृ, सरित्"],
+        ["धातुरूप", "गम्, पठ्, लिख्, भू, कृ, वद्, स्था"],
+        ["वाक्य रचना", "सरल संवाद, अनुवाद, शुद्ध वाक्य"],
+        ["व्याकरण", "सन्धि, समास, अव्यय, विभक्ति, लकार, वचन, लिंग"]
+      ],
+      focus: [
+        ["Grammar", "शब्दरूप, धातुरूप, सन्धि, समास, विभक्ति"],
+        ["Writing", "अनुवाद, वाक्य रचना, संवाद"]
+      ]
+    },
+    "Computer": {
+      chapters: [
+        ["Digital Literacy", "Hardware, software, networks, internet, cyber ethics"],
+        ["Office Tools", "Word processing, spreadsheets, presentations, data handling"],
+        ["Programming Basics", "Algorithms, flowcharts, logic, simple coding"],
+        ["HTML and Web", "Webpage structure, tags, links, tables, images"],
+        ["Cyber Safety", "Phishing, malware, passwords, privacy, digital footprint"],
+        ["AI Basics", "AI applications, machine learning idea, smart systems"]
+      ],
+      focus: [
+        ["Theory", "Networks, internet, cyber safety, HTML, data handling"],
+        ["Practical", "Document formatting, spreadsheet formulas, presentation design, simple web page"]
+      ]
+    }
+  },
+  "Class 11 Medical": {
+"Physics": {
+  chapters: [
+    ["Physical World", "Scope of physics, branches, fundamental forces, SI units, physics in daily life"],
+    ["Units and Measurements", "SI units, significant figures, dimensional analysis, errors, vernier calipers, screw gauge"],
+    ["Motion in a Straight Line", "Distance, displacement, velocity, acceleration, equations of motion, motion graphs"],
+    ["Motion in a Plane", "Scalars and vectors, vector addition, projectile motion, uniform circular motion"],
+    ["Laws of Motion", "Newton's laws, inertia, momentum, friction, free body diagrams, circular motion"],
+    ["Work, Energy and Power", "Work done, kinetic energy, potential energy, conservation of energy, power"],
+    ["System of Particles and Rotational Motion", "Centre of mass, torque, angular momentum, moment of inertia, rolling motion"],
+    ["Gravitation", "Universal gravitation, acceleration due to gravity, satellites, escape velocity, Kepler's laws"],
+    ["Mechanical Properties of Solids", "Stress, strain, Hooke's law, Young's modulus, elasticity"],
+    ["Mechanical Properties of Fluids", "Pressure, Pascal's law, Archimedes' principle, surface tension, viscosity, Bernoulli's principle"],
+    ["Thermal Properties of Matter", "Temperature, heat, thermal expansion, calorimetry, heat transfer"],
+    ["Thermodynamics", "Internal energy, first law, second law, heat engines, isothermal and adiabatic processes"],
+    ["Kinetic Theory", "Gas laws, ideal gas equation, kinetic theory, degrees of freedom, mean free path"],
+    ["Oscillations", "Simple harmonic motion, amplitude, time period, frequency, energy in SHM"],
+    ["Waves", "Wave motion, sound waves, Doppler effect, standing waves, wave speed"]
+  ],
+  focus: [
+    ["Theory", "Units and measurements, Newton's laws, gravitation, thermodynamics, kinetic theory, wave concepts"],
+    ["Numericals", "Kinematics, projectile motion, work-energy, rotational motion, gravitation, gas laws, SHM, waves"],
+    ["Practical", "Vernier calipers, screw gauge, simple pendulum, Young's modulus, calorimetry, resonance tube, sonometer"]
+  ]
+},
+"Chemistry": {
+  chapters: [
+    ["Some Basic Concepts of Chemistry", "Matter, mole concept, atomic mass, molecular mass, stoichiometry, concentration units"],
+    ["Structure of Atom", "Atomic models, Bohr's model, quantum numbers, electronic configuration, orbitals"],
+    ["Classification of Elements and Periodicity", "Modern periodic table, periodic trends, atomic radius, ionization energy, electron affinity"],
+    ["Chemical Bonding and Molecular Structure", "Ionic bond, covalent bond, VSEPR theory, hybridization, molecular geometry"],
+    ["States of Matter", "Intermolecular forces, gas laws, ideal gas equation, kinetic theory, liquids and solids"],
+    ["Thermodynamics", "System and surroundings, enthalpy, internal energy, Hess's law, entropy, Gibbs free energy"],
+    ["Equilibrium", "Chemical equilibrium, ionic equilibrium, Le Chatelier's principle, pH, buffer solutions"],
+    ["Redox Reactions", "Oxidation, reduction, oxidation number, balancing redox equations, oxidizing and reducing agents"],
+    ["Hydrogen", "Preparation, properties, isotopes, hydrides, hydrogen peroxide, uses of hydrogen"],
+    ["The s-Block Elements", "Alkali metals, alkaline earth metals, properties, compounds, anomalies"],
+    ["The p-Block Elements", "Group 13 and 14 elements, boron family, carbon family, important compounds"],
+    ["Organic Chemistry – Some Basic Principles and Techniques", "IUPAC nomenclature, isomerism, electronic effects, purification methods, qualitative analysis"],
+    ["Hydrocarbons", "Alkanes, alkenes, alkynes, aromatic hydrocarbons, reactions, preparation, uses"],
+    ["Environmental Chemistry", "Air pollution, water pollution, greenhouse effect, ozone depletion, waste management"]
+  ],
+  focus: [
+    ["Theory", "Periodic table, chemical bonding, thermodynamics, equilibrium, organic chemistry, environmental chemistry"],
+    ["Numericals", "Mole concept, stoichiometry, gas laws, thermochemistry, equilibrium, concentration calculations"],
+    ["Practical", "Volumetric analysis, salt analysis, preparation of solutions, titration, laboratory techniques, identification of functional groups"]
+  ]
+},
+"Biology": {
+  chapters: [
+    ["The Living World", "Characteristics of living organisms, biodiversity, taxonomy, nomenclature, classification"],
+    ["Biological Classification", "Five kingdom classification, Monera, Protista, Fungi, Plantae, Animalia, viruses, lichens"],
+    ["Plant Kingdom", "Algae, bryophytes, pteridophytes, gymnosperms, angiosperms, plant life cycles"],
+    ["Animal Kingdom", "Basis of classification, invertebrates, vertebrates, chordates, animal characteristics"],
+    ["Morphology of Flowering Plants", "Root, stem, leaf, flower, fruit, seed, modifications, floral formula"],
+    ["Anatomy of Flowering Plants", "Plant tissues, xylem, phloem, dicot and monocot anatomy, secondary growth"],
+    ["Structural Organisation in Animals", "Animal tissues, cockroach, earthworm, frog morphology and anatomy"],
+    ["Cell: The Unit of Life", "Cell theory, prokaryotic and eukaryotic cells, cell organelles, cell membrane"],
+    ["Biomolecules", "Carbohydrates, proteins, lipids, nucleic acids, enzymes, vitamins"],
+    ["Cell Cycle and Cell Division", "Cell cycle, mitosis, meiosis, cytokinesis, significance of cell division"],
+    ["Transport in Plants", "Diffusion, osmosis, water transport, transpiration, mineral nutrition, translocation"],
+    ["Mineral Nutrition", "Essential nutrients, deficiency symptoms, nitrogen cycle, biological nitrogen fixation"],
+    ["Photosynthesis in Higher Plants", "Photosynthesis, chloroplast, light reaction, Calvin cycle, C3, C4 and CAM pathways"],
+    ["Respiration in Plants", "Aerobic respiration, anaerobic respiration, glycolysis, Krebs cycle, electron transport chain"],
+    ["Plant Growth and Development", "Plant hormones, growth regulators, photoperiodism, vernalization, seed dormancy"],
+    ["Digestion and Absorption", "Human digestive system, digestion of food, digestive enzymes, absorption"],
+    ["Breathing and Exchange of Gases", "Human respiratory system, breathing mechanism, gas exchange, respiratory disorders"],
+    ["Body Fluids and Circulation", "Blood, lymph, blood groups, heart, cardiac cycle, circulation"],
+    ["Excretory Products and Their Elimination", "Human excretory system, nephron, urine formation, kidney disorders"],
+    ["Locomotion and Movement", "Bones, joints, muscles, skeletal system, muscle contraction"],
+    ["Neural Control and Coordination", "Neuron, nervous system, brain, spinal cord, reflex action, synapse"],
+    ["Chemical Coordination and Integration", "Endocrine glands, hormones, pituitary, thyroid, pancreas, hormonal disorders"]
+  ],
+  focus: [
+    ["Theory", "Classification, morphology, anatomy, biomolecules, photosynthesis, respiration, human physiology"],
+    ["Diagrams", "Plant anatomy, flower, heart, nephron, digestive system, respiratory system, brain, cell organelles"],
+    ["Numericals", "Genetics basics, blood pressure, cardiac output, respiration values, ecological calculations"],
+    ["Practical", "Microscope, temporary slides, plant tissues, animal tissues, osmosis experiments, identification of specimens, practical records"]
+  ]
+},
+"Mathematics": {
+  chapters: [
+    ["Sets", "Types of sets, subsets, universal set, Venn diagrams, operations on sets"],
+    ["Relations and Functions", "Relations, domain, range, types of functions, composition of functions"],
+    ["Trigonometric Functions", "Angles, trigonometric ratios, identities, graphs, inverse trigonometric concepts"],
+    ["Complex Numbers and Quadratic Equations", "Imaginary numbers, complex numbers, algebra of complex numbers, quadratic equations"],
+    ["Linear Inequalities", "Linear inequalities, graphical representation, solution sets"],
+    ["Permutations and Combinations", "Fundamental principle of counting, factorial, permutations, combinations, applications"],
+    ["Binomial Theorem", "Binomial expansion, general term, middle term, binomial coefficients"],
+    ["Sequences and Series", "Arithmetic progression (AP), geometric progression (GP), harmonic progression (HP), sums of series"],
+    ["Straight Lines", "Slope, intercepts, equations of lines, angle between lines, distance formulas"],
+    ["Conic Sections", "Circle, parabola, ellipse, hyperbola, standard equations and properties"],
+    ["Introduction to Three-Dimensional Geometry", "Coordinate system, distance formula, section formula in 3D"],
+    ["Limits and Derivatives", "Limits, continuity basics, differentiation, derivative of functions, applications"],
+    ["Statistics", "Measures of central tendency, mean, median, mode, variance, standard deviation"],
+    ["Probability", "Random experiments, sample space, events, probability laws, conditional probability (basic)"]
+  ],
+  focus: [
+    ["Theory", "Sets, functions, trigonometry, conic sections, statistics, probability"],
+    ["Numericals", "Quadratic equations, permutations & combinations, binomial theorem, sequences & series, straight lines, limits, derivatives"],
+    ["Formulas", "Trigonometric identities, AP & GP formulas, binomial expansion, distance formula, slope formula, derivative formulas"],
+    ["Practice", "NCERT examples, previous year questions, assertion-reason, case-based questions, HOTS problems"]
+  ]
+},
+"English": {
+  chapters: [
+    ["Hornbill - The Portrait of a Lady", "Summary, character sketch, themes, values, important questions"],
+    ["Hornbill - We're Not Afraid to Die... if We Can All Be Together", "Courage, survival, teamwork, family values"],
+    ["Hornbill - Discovering Tut: The Saga Continues", "Archaeology, Egyptian history, mysteries, scientific investigation"],
+    ["Hornbill - Landscape of the Soul", "Art, culture, philosophy, Chinese and European paintings"],
+    ["Hornbill - The Ailing Planet: The Green Movement's Role", "Environment, sustainable development, conservation, global warming"],
+    ["Hornbill - The Browning Version", "Education system, teacher-student relationship, emotions"],
+    ["Hornbill - The Adventure", "History, alternate reality, imagination, historical events"],
+    ["Hornbill - Silk Road", "Travelogue, culture, Buddhism, adventure"],
+    ["Poetry", "Poem summary, poetic devices, theme, rhyme scheme, central idea"],
+    ["Snapshots", "Chapter summaries, character sketch, themes, moral values, important questions"],
+    ["Reading Skills", "Reading comprehension, passage analysis, vocabulary, inference-based questions"],
+    ["Writing Skills", "Notice writing, poster, advertisement, speech, debate, article, report, letter writing"],
+    ["Grammar", "Tenses, modals, clauses, voice, transformation of sentences, error correction, editing and omission"]
+  ],
+  focus: [
+    ["Literature", "Chapter summaries, character sketches, themes, values, important quotations, NCERT questions"],
+    ["Grammar", "Tenses, clauses, modals, sentence transformation, editing, omission"],
+    ["Writing", "Notice, article, speech, debate, report, advertisement, formal and informal letters"],
+    ["Reading", "Comprehension passages, vocabulary, inference, factual and analytical questions"]
+  ]
+},
+"Hindi": {
+  chapters: [
+    ["आरोह भाग–1", "गद्य, पद्य, लेखक परिचय, कवि परिचय, अध्याय सारांश, प्रश्न–उत्तर"],
+    ["कबीर", "दोहों का भावार्थ, नैतिक शिक्षा, काव्य सौंदर्य, जीवन मूल्य"],
+    ["मीरा", "भक्ति भावना, कृष्ण प्रेम, काव्य विशेषताएँ"],
+    ["सूरदास", "भक्ति, वात्सल्य रस, श्रीकृष्ण लीला, काव्य सौंदर्य"],
+    ["तुलसीदास", "राम भक्ति, आदर्श जीवन, दोहे एवं पद"],
+    ["भारतेंदु हरिश्चंद्र", "आधुनिक हिंदी साहित्य, सामाजिक चेतना, भाषा शैली"],
+    ["प्रेमचंद", "कहानी, यथार्थवाद, चरित्र चित्रण, सामाजिक संदेश"],
+    ["यशपाल", "समाज सुधार, मानवीय मूल्य, विचारधारा"],
+    ["वितान भाग–1", "पूरक पाठ, सारांश, चरित्र चित्रण, विषयवस्तु"],
+    ["व्याकरण", "संज्ञा, सर्वनाम, विशेषण, क्रिया, काल, वाच्य, समास, संधि, मुहावरे, लोकोक्तियाँ"],
+    ["अपठित गद्यांश एवं काव्यांश", "गद्यांश, पद्यांश, शब्दार्थ, भावार्थ, प्रश्न–उत्तर"],
+    ["रचनात्मक लेखन", "अनुच्छेद लेखन, पत्र लेखन, निबंध, लेख, संवाद, भाषण, रिपोर्ट, विज्ञापन"]
+  ],
+  focus: [
+    ["साहित्य", "अध्याय सारांश, भावार्थ, पात्र-चित्रण, लेखक परिचय, प्रश्न–उत्तर"],
+    ["व्याकरण", "समास, संधि, मुहावरे, लोकोक्तियाँ, वाच्य, काल, अशुद्धि शोधन"],
+    ["लेखन कौशल", "पत्र, अनुच्छेद, निबंध, लेख, भाषण, संवाद, रिपोर्ट, विज्ञापन"],
+    ["पठन", "अपठित गद्यांश, काव्यांश, शब्दार्थ, भावार्थ, व्याख्या"]
+  ]
+},
+  
+}
+
+};
+
+const classSelect = document.getElementById("classSelect");
+const subjectSelect = document.getElementById("subjectSelect");
+const searchInput = document.getElementById("searchInput");
+const topicGrid = document.getElementById("topicGrid");
+const focusList = document.getElementById("focusList");
+const resultTitle = document.getElementById("resultTitle");
+const resultSub = document.getElementById("resultSub");
+const resultBadge = document.getElementById("resultBadge");
+const topBtn = document.getElementById("topBtn");
+
+function splitTopics(value){
+  return String(value || "").split(",").map(v => v.trim()).filter(Boolean);
+}
+
+function fillClasses(){
+  const classes = Object.keys(DATA);
+  classSelect.innerHTML = classes.map(c => `<option value="${c}">${c}</option>`).join("");
+  document.getElementById("classCount").textContent = classes.length;
+  fillSubjects();
+}
+
+function fillSubjects(){
+  const subjects = Object.keys(DATA[classSelect.value] || {});
+  subjectSelect.innerHTML = subjects.map(s => `<option value="${s}">${s}</option>`).join("");
+  render();
+}
+
+function render(){
+  const cls = classSelect.value;
+  const subject = subjectSelect.value;
+  const pack = DATA[cls] && DATA[cls][subject];
+  const query = searchInput.value.trim().toLowerCase();
+  if(!pack){
+    topicGrid.innerHTML = `<div class="empty">No topics found.</div>`;
+    focusList.innerHTML = "";
+    return;
+  }
+
+  const allSubjects = Object.values(DATA).flatMap(group => Object.keys(group));
+  const allChapters = Object.values(DATA).flatMap(group => Object.values(group)).reduce((sum,item) => sum + item.chapters.length, 0);
+  document.getElementById("subjectCount").textContent = new Set(allSubjects).size;
+  document.getElementById("chapterCount").textContent = allChapters;
+
+  const rows = pack.chapters.filter(([name, topics]) => {
+    const haystack = `${name} ${topics}`.toLowerCase();
+    return !query || haystack.includes(query);
+  });
+
+  resultTitle.textContent = `${cls} - ${subject}`;
+  resultSub.textContent = `${pack.chapters.length} chapter groups available. ${query ? rows.length + " matching your search." : "Showing all important topics."}`;
+  resultBadge.textContent = `${rows.length} shown`;
+
+  topicGrid.innerHTML = rows.length ? rows.map(([name, topics], index) => `
+    <article class="topic-card" style="animation-delay:${Math.min(index * 35, 350)}ms">
+      <span class="chapter-no">${index + 1}</span>
+      <h3>${name}</h3>
+      <div class="chips">
+        ${splitTopics(topics).map(topic => `<span class="chip">${topic}</span>`).join("")}
+      </div>
+    </article>
+  `).join("") : `<div class="empty">No chapter or topic matched your search.</div>`;
+
+  focusList.innerHTML = (pack.focus || []).map(([title, topics]) => `
+    <article class="focus-item">
+      <div class="focus-title"><span class="dot"></span>${title}</div>
+      <ul>${splitTopics(topics).map(topic => `<li>${topic}</li>`).join("")}</ul>
+    </article>
+  `).join("");
+}
+
+classSelect.addEventListener("change", fillSubjects);
+subjectSelect.addEventListener("change", render);
+searchInput.addEventListener("input", render);
+document.getElementById("clearBtn").addEventListener("click", () => {
+  searchInput.value = "";
+  render();
+  searchInput.focus();
+});
+document.getElementById("printBtn").addEventListener("click", () => window.print());
+topBtn.addEventListener("click", () => window.scrollTo({top:0,behavior:"smooth"}));
+window.addEventListener("scroll", () => {
+  topBtn.style.display = window.scrollY > 500 ? "block" : "none";
+});
+
+fillClasses();
+</script>
+</body>
+</html>

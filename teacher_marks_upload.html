@@ -185,6 +185,7 @@ th{background:#233465;color:white;}
 <select id="examSelect"></select>
 
 <div class="total-marks" id="totalMarks"></div>
+<div style="margin:8px 0;color:#b45309;font-weight:700;">Note: For absent student enter AB. For not applicable subject enter NA. Otherwise enter numeric marks.</div>
 
 <button onclick="loadStudents()">Load Students</button>
 
@@ -206,6 +207,14 @@ function getTeacherId(){
 }
 let TEACHER_CLASSES = {}; // { className: [subject1, subject2] }
 let EXAMS = [], TOTAL_MARKS = 0;
+function normalizeMarkInput(value){
+    const raw = String(value || "").trim().toUpperCase();
+    if(raw === "A" || raw === "N" || raw === "AB" || raw === "NA") return raw;
+    if(raw === "") return "";
+    return raw.replace(/[^0-9.]/g, "");
+}
+function isStatusMark(value){ const v = String(value || "").trim().toUpperCase(); return v === "AB" || v === "NA"; }
+function markNumber(value){ const n = Number(value); return Number.isFinite(n) ? n : null; }
 
 async function resolveExternalMaxMarks(session, cls, sub, examData){
     if(!session || !cls || !sub || !examData) return Number(examData?.total_marks || 0);
@@ -345,7 +354,7 @@ async function loadStudents(){
                 <td>${s.rollno}</td>
                 <td>${s.student_name}</td>
                 <td class="max-cell">${TOTAL_MARKS || "-"}</td>
-                <td><input type="number" data-roll="${s.rollno}" min="0" ${TOTAL_MARKS ? `max="${TOTAL_MARKS}"` : ""}></td>
+                <td><input type="text" autocapitalize="characters" data-roll="${s.rollno}" placeholder="Marks / AB / NA"></td>
                 <td class="percent-cell"></td>
             </tr>`;
         });
@@ -397,12 +406,10 @@ function updatePercentColors(){
         const percentCell = tr.querySelector(".percent-cell");
         if(markInput){
             if(maxCell) maxCell.textContent = TOTAL_MARKS || "-";
-            if(TOTAL_MARKS) markInput.max = TOTAL_MARKS;
-            else markInput.removeAttribute("max");
-            const marks = Number(markInput.value);
-            const percent = TOTAL_MARKS ? ((marks/TOTAL_MARKS)*100).toFixed(2) : 0;
-            percentCell.textContent = percent + "%";
-            if(marks < TOTAL_MARKS/3){
+            markInput.value = normalizeMarkInput(markInput.value);
+            const marks = markNumber(markInput.value);
+            percentCell.textContent = isStatusMark(markInput.value) ? markInput.value : (TOTAL_MARKS && marks !== null ? ((marks/TOTAL_MARKS)*100).toFixed(2) + "%" : "");
+            if(TOTAL_MARKS && marks !== null && marks < TOTAL_MARKS/3){
                 markInput.classList.add("low-mark");
                 percentCell.classList.add("low-mark");
             }else{
@@ -428,6 +435,12 @@ async function uploadMarks(){
     if(!examData) return;
 
     const rows = document.querySelectorAll("input[data-roll]");
+    for(const r of rows){
+        r.value = normalizeMarkInput(r.value);
+        const val = markNumber(r.value);
+        if(r.value && !isStatusMark(r.value) && val === null) return alert("Enter numeric marks, AB, or NA only.");
+        if(TOTAL_MARKS && val !== null && val > TOTAL_MARKS) return alert(`Marks cannot be greater than max (${TOTAL_MARKS})`);
+    }
     const marksList = Array.from(rows).map(r=>({ roll: r.dataset.roll, subject: sub, marks: r.value || 0 }));
 
     try{
